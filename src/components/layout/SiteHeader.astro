@@ -1,0 +1,109 @@
+---
+import { siteMeta } from "@/data/home";
+---
+
+<header class="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 rounded-md px-1 py-1 text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+    >
+      <span class="size-2 rounded-full bg-primary" aria-hidden="true"></span>
+      <span>{siteMeta.ownerPlaceholder}</span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {
+          siteMeta.navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu-panel"
+      aria-label="Buka menu navigasi"
+      class="inline-flex size-10 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline md:hidden"
+    >
+      <svg
+        class="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16"></path>
+        <path d="M4 12h16"></path>
+        <path d="M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu-panel"
+    hidden
+    class="border-t border-border bg-background px-4 py-4 md:hidden"
+  >
+    <nav aria-label="Navigasi seluler">
+      <ul class="flex flex-col gap-1">
+        {
+          siteMeta.navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-mobile-nav-link
+                class="block rounded-md px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const panel = document.getElementById("mobile-menu-panel");
+
+  if (toggleBtn && panel) {
+    const setOpen = (open: boolean) => {
+      toggleBtn.setAttribute("aria-expanded", String(open));
+      toggleBtn.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+      panel.hidden = !open;
+    };
+
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+      setOpen(!isOpen);
+    });
+
+    panel.querySelectorAll("[data-mobile-nav-link]").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && toggleBtn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

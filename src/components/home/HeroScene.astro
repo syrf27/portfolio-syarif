@@ -1,0 +1,142 @@
+---
+interface Props {
+  caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure class="space-y-2.5">
+  <div
+    id="hero-3d-container"
+    class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-black/30 lg:aspect-square"
+  >
+    <!-- Subtle architectural grid backdrop -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-35"
+      style="background-image: radial-gradient(circle at 50% 45%, rgba(96, 165, 250, 0.16), transparent 62%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 32px 32px, 32px 32px;"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Static fallback / poster (shown immediately, on mobile, reduced-motion, or WebGL error) -->
+    <div
+      id="hero-3d-fallback"
+      class="absolute inset-0 flex items-center justify-center p-8 transition-opacity duration-500"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 320 320"
+        class="h-full max-h-64 w-full max-w-64 text-primary/80"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          cx="160"
+          cy="160"
+          rx="112"
+          ry="44"
+          transform="rotate(-22 160 160)"
+          stroke="currentColor"
+          stroke-opacity="0.45"
+          stroke-width="1.5"
+        />
+        <polygon
+          points="160,64 236,112 220,208 160,256 100,208 84,112"
+          fill="#18202c"
+          stroke="currentColor"
+          stroke-opacity="0.7"
+          stroke-width="1.5"
+        />
+        <polyline
+          points="160,64 160,160 236,112"
+          stroke="currentColor"
+          stroke-opacity="0.45"
+          stroke-width="1.2"
+        />
+        <polyline
+          points="84,112 160,160 160,256"
+          stroke="currentColor"
+          stroke-opacity="0.45"
+          stroke-width="1.2"
+        />
+        <line
+          x1="100"
+          y1="208"
+          x2="220"
+          y2="208"
+          stroke="currentColor"
+          stroke-opacity="0.25"
+          stroke-width="1"
+        />
+      </svg>
+    </div>
+
+    <!-- WebGL Canvas (only activated on desktop when motion is allowed) -->
+    <canvas
+      id="hero-3d-canvas"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500"
+    ></canvas>
+
+    <div
+      class="pointer-events-none absolute bottom-3 left-3 rounded-md border border-border/80 bg-background/80 px-2.5 py-1 text-[11px] text-muted-foreground backdrop-blur-sm"
+    >
+      <span id="hero-3d-mode-label">Visual statis</span>
+    </div>
+  </div>
+
+  <figcaption class="text-xs text-muted-foreground">
+    {caption}
+  </figcaption>
+</figure>
+
+<script>
+  const container = document.getElementById("hero-3d-container");
+  const canvas = document.getElementById("hero-3d-canvas") as HTMLCanvasElement | null;
+  const fallback = document.getElementById("hero-3d-fallback");
+  const modeLabel = document.getElementById("hero-3d-mode-label");
+
+  const initScene = async () => {
+    if (!container || !canvas || !fallback) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
+    if (prefersReducedMotion || !isDesktop) {
+      if (modeLabel) {
+        modeLabel.textContent = prefersReducedMotion
+          ? "Mode gerak dikurangi"
+          : "Pratinjau statis (mobile)";
+      }
+      return;
+    }
+
+    try {
+      const { mountHeroScene } = await import("@/scripts/hero-scene");
+      const cleanup = mountHeroScene({
+        container,
+        canvas,
+        onReady: () => {
+          canvas.classList.remove("opacity-0");
+          fallback.classList.add("opacity-0");
+          if (modeLabel) modeLabel.textContent = "3D Interaktif (Placeholder)";
+        },
+        onFallback: () => {
+          canvas.classList.add("opacity-0");
+          fallback.classList.remove("opacity-0");
+          if (modeLabel) modeLabel.textContent = "Fallback statis";
+        },
+      });
+
+      window.addEventListener("pagehide", cleanup, { once: true });
+    } catch {
+      if (modeLabel) modeLabel.textContent = "Fallback statis";
+    }
+  };
+
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(() => void initScene(), { timeout: 1200 });
+  } else {
+    window.addEventListener("load", () => void initScene(), { once: true });
+  }
+</script>

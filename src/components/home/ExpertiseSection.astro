@@ -1,0 +1,51 @@
+---
+import { Badge } from "@/components/starwind/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/starwind/card";
+import { expertiseItems } from "@/data/home";
+---
+
+<section
+  id="keahlian"
+  aria-labelledby="expertise-heading"
+  class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-20 lg:px-8"
+>
+  <div class="mb-10 max-w-2xl space-y-2">
+    <p class="text-xs font-medium tracking-wider text-primary uppercase">Fokus Kerja</p>
+    <h2 id="expertise-heading" class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+      Bidang Keahlian
+    </h2>
+    <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+      Ringkasan area kerja utama dan pendekatan yang digunakan dalam membangun produk web.
+    </p>
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {
+      expertiseItems.map((item) => (
+        <Card class="h-full justify-between border-border/80 bg-card/80 transition-colors hover:border-primary/40">
+          <CardHeader class="space-y-2">
+            <CardTitle class="text-lg text-foreground">{item.title}</CardTitle>
+            <CardDescription class="leading-relaxed text-muted-foreground">
+              {item.description}
+            </CardDescription>
+          </CardHeader>
+          <CardContent class="pt-0">
+            <div class="flex flex-wrap gap-2">
+              {item.tools.map((tool) => (
+                <Badge variant="secondary" size="sm" class="text-muted-foreground">
+                  {tool}
+                </Badge>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      ))
+    }
+  </div>
+</section>

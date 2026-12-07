@@ -1,0 +1,28 @@
+---
+import { Button } from "@/components/starwind/button";
+import { closingCta } from "@/data/home";
+---
+
+<section
+  id="kontak"
+  aria-labelledby="contact-heading"
+  class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-24 lg:px-8"
+>
+  <div class="rounded-2xl border border-border/80 bg-card/70 p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+    <div class="max-w-2xl space-y-2.5">
+      <h2 id="contact-heading" class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+        {closingCta.heading}
+      </h2>
+      <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+        {closingCta.description}
+      </p>
+      <p class="text-xs text-muted-foreground">{closingCta.contactPlaceholder}</p>
+    </div>
+
+    <div class="mt-6 shrink-0 lg:mt-0">
+      <Button href={closingCta.primaryCta.href} variant="primary" size="md">
+        {closingCta.primaryCta.label}
+      </Button>
+    </div>
+  </div>
+</section>

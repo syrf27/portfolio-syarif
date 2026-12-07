@@ -1,0 +1,44 @@
+---
+import { Badge } from "@/components/starwind/badge";
+import { Button } from "@/components/starwind/button";
+import HeroScene from "@/components/home/HeroScene.astro";
+import { heroData } from "@/data/home";
+---
+
+<section
+  aria-labelledby="hero-heading"
+  class="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 md:pt-20 md:pb-24 lg:px-8"
+>
+  <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+    <div class="space-y-6">
+      <Badge variant="outline" size="sm" eyebrow={true} class="border-border/90 text-muted-foreground">
+        {heroData.eyebrow}
+      </Badge>
+
+      <div class="space-y-4">
+        <h1
+          id="hero-heading"
+          class="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.12]"
+        >
+          {heroData.headline}
+        </h1>
+        <p class="max-w-[65ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {heroData.subheadline}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <Button href={heroData.primaryCta.href} variant="primary" size="md">
+          {heroData.primaryCta.label}
+        </Button>
+        <Button href={heroData.secondaryCta.href} variant="outline" size="md">
+          {heroData.secondaryCta.label}
+        </Button>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-md lg:max-w-none">
+      <HeroScene caption={heroData.sceneCaption} />
+    </div>
+  </div>
+</section>

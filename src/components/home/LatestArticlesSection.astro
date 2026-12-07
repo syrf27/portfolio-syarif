@@ -1,0 +1,49 @@
+---
+import { Badge } from "@/components/starwind/badge";
+import { latestArticles } from "@/data/home";
+---
+
+<section
+  id="artikel"
+  aria-labelledby="articles-heading"
+  class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-20 lg:px-8"
+>
+  <div class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="max-w-2xl space-y-2">
+      <p class="text-xs font-medium tracking-wider text-primary uppercase">Catatan</p>
+      <h2 id="articles-heading" class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+        Tulisan Terbaru
+      </h2>
+      <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+        Catatan teknis seputar pengembangan web, antarmuka, dan eksplorasi 3D.
+      </p>
+    </div>
+
+    <p class="text-xs text-muted-foreground">
+      Daftar artikel lengkap akan terhubung ke halaman Artikel.
+    </p>
+  </div>
+
+  <div class="divide-y divide-border/80 rounded-xl border border-border/80 bg-card/50">
+    {
+      latestArticles.map((article) => (
+        <article class="flex flex-col gap-3 p-5 transition-colors hover:bg-muted/30 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:p-6">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-mono text-xs text-muted-foreground">{article.date}</span>
+              <Badge variant="ghost" size="sm" class="text-muted-foreground">
+                {article.category}
+              </Badge>
+            </div>
+            <h3 class="text-base font-medium text-foreground sm:text-lg">{article.title}</h3>
+            <p class="max-w-[65ch] text-sm leading-relaxed text-muted-foreground">
+              {article.summary}
+            </p>
+          </div>
+
+          <span class="shrink-0 text-xs text-muted-foreground">{article.statusLabel}</span>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+import { Badge } from "@/components/starwind/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/starwind/card";
+import { featuredProjects } from "@/data/home";
+---
+
+<section
+  id="proyek"
+  aria-labelledby="projects-heading"
+  class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-20 lg:px-8"
+>
+  <div class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="max-w-2xl space-y-2">
+      <p class="text-xs font-medium tracking-wider text-primary uppercase">Showcase</p>
+      <h2 id="projects-heading" class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+        Proyek Pilihan
+      </h2>
+      <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+        Pilihan proyek dengan konteks masalah, peran, dan teknologi yang digunakan.
+      </p>
+    </div>
+
+    <p class="text-xs text-muted-foreground">
+      Daftar proyek lengkap akan terhubung ke halaman Showcase.
+    </p>
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {
+      featuredProjects.map((project) => (
+        <Card class="h-full overflow-hidden border-border/80 bg-card/80 pt-0 transition-colors hover:border-primary/40">
+          <div
+            class="flex aspect-[16/10] w-full items-center justify-center border-b border-border/70 bg-muted/60 px-4 text-center"
+            aria-label={project.visualLabel}
+          >
+            <span class="text-xs text-muted-foreground">{project.visualLabel}</span>
+          </div>
+
+          <CardHeader class="space-y-2 pt-5">
+            <div class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span>{project.role}</span>
+              <span>{project.year}</span>
+            </div>
+            <CardTitle class="text-lg text-foreground">{project.title}</CardTitle>
+            <CardDescription class="leading-relaxed text-muted-foreground">
+              {project.summary}
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent class="pt-0">
+            <div class="flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <Badge variant="outline" size="sm" class="text-muted-foreground">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          </CardContent>
+
+          <CardFooter class="mt-auto border-t border-border/60 pt-4">
+            <span class="text-xs text-muted-foreground">{project.statusLabel}</span>
+          </CardFooter>
+        </Card>
+      ))
+    }
+  </div>
+</section>

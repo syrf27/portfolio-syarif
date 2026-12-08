@@ -1,0 +1,162 @@
+---
+import { Badge } from "@/components/starwind/badge";
+import { Button } from "@/components/starwind/button";
+import { Separator } from "@/components/starwind/separator";
+import type { LatestArticle } from "@/data/home";
+
+interface Props {
+  article?: LatestArticle;
+  dynamicSlugLookup?: boolean;
+}
+
+const { article, dynamicSlugLookup = false } = Astro.props;
+---
+
+<article
+  id="article-reader-root"
+  data-slug={article?.slug || ""}
+  data-dynamic-lookup={dynamicSlugLookup ? "true" : "false"}
+  class="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+>
+  <nav aria-label="Navigasi artikel" class="mb-8 flex flex-wrap items-center justify-between gap-3">
+    <a
+      href="/artikel"
+      class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Daftar Artikel</span>
+    </a>
+    <a
+      href="/admin"
+      class="text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground"
+    >
+      Edit di Admin Panel
+    </a>
+  </nav>
+
+  <header class="space-y-4">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <Badge id="reader-category" variant="secondary" size="sm" class="text-muted-foreground">
+        {article?.category || "Artikel"}
+      </Badge>
+      <span id="reader-date" class="font-mono text-xs text-muted-foreground">
+        {article?.date || ""}
+      </span>
+      <span
+        id="reader-read-time"
+        class="text-xs text-muted-foreground"
+        hidden={!article?.readTime}
+      >
+        {article?.readTime ? `· ${article.readTime}` : ""}
+      </span>
+      <span id="reader-status" class="ml-auto text-xs text-muted-foreground">
+        {article?.statusLabel || ""}
+      </span>
+    </div>
+
+    <h1
+      id="reader-title"
+      class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl md:text-4xl md:leading-[1.15]"
+    >
+      {article?.title || "Memuat artikel..."}
+    </h1>
+
+    <p id="reader-summary" class="text-base leading-relaxed text-muted-foreground sm:text-lg">
+      {article?.summary || ""}
+    </p>
+  </header>
+
+  <Separator class="my-8 bg-border/80" />
+
+  <div
+    id="reader-content"
+    class="article-prose"
+    set:html={
+      article?.content ||
+      "<p>Konten lengkap artikel ini sedang disiapkan. Anda dapat menambahkan isi artikel melalui Admin Panel.</p>"
+    }
+  />
+
+  <Separator class="my-10 bg-border/80" />
+
+  <footer class="flex flex-wrap items-center justify-between gap-4">
+    <Button href="/artikel" variant="outline" size="sm">
+      ← Semua Artikel
+    </Button>
+    <Button href="/#kontak" variant="primary" size="sm">
+      Diskusikan Topik Ini
+    </Button>
+  </footer>
+</article>
+
+<script>
+  import type { LatestArticle } from "@/data/home";
+  import { ARTICLES_STORAGE_KEY, sanitizeRichHtml, slugify } from "@/scripts/admin-store";
+
+  const root = document.getElementById("article-reader-root");
+  if (root) {
+    const isDynamic = root.getAttribute("data-dynamic-lookup") === "true";
+    const params = new URLSearchParams(window.location.search);
+    const targetSlug = isDynamic
+      ? params.get("slug") || ""
+      : root.getAttribute("data-slug") || "";
+
+    try {
+      const raw = localStorage.getItem(ARTICLES_STORAGE_KEY);
+      if (raw && targetSlug) {
+        const list = JSON.parse(raw) as LatestArticle[];
+        const found = list.find(
+          (a) => (a.slug || slugify(a.title)) === targetSlug,
+        );
+
+        if (found) {
+          document.title = `${found.title} — Artikel`;
+          const catEl = document.getElementById("reader-category");
+          const dateEl = document.getElementById("reader-date");
+          const rtEl = document.getElementById("reader-read-time");
+          const statusEl = document.getElementById("reader-status");
+          const titleEl = document.getElementById("reader-title");
+          const summaryEl = document.getElementById("reader-summary");
+          const contentEl = document.getElementById("reader-content");
+
+          if (catEl) catEl.textContent = found.category || "Artikel";
+          if (dateEl) dateEl.textContent = found.date || "";
+          if (rtEl) {
+            if (found.readTime) {
+              rtEl.textContent = `· ${found.readTime}`;
+              rtEl.hidden = false;
+            } else {
+              rtEl.hidden = true;
+            }
+          }
+          if (statusEl) statusEl.textContent = found.statusLabel || "";
+          if (titleEl) titleEl.textContent = found.title || "";
+          if (summaryEl) summaryEl.textContent = found.summary || "";
+          if (contentEl) {
+            const safeHtml = found.content
+              ? sanitizeRichHtml(found.content)
+              : "<p>Konten lengkap artikel ini sedang disiapkan.</p>";
+            contentEl.innerHTML = safeHtml;
+          }
+        } else if (isDynamic) {
+          const titleEl = document.getElementById("reader-title");
+          const summaryEl = document.getElementById("reader-summary");
+          const contentEl = document.getElementById("reader-content");
+          if (titleEl) titleEl.textContent = "Artikel tidak ditemukan";
+          if (summaryEl) {
+            summaryEl.textContent =
+              "Artikel lokal tidak ditemukan di browser ini. Pastikan Anda membukanya dari perangkat yang sama atau kembali ke daftar artikel.";
+          }
+          if (contentEl) contentEl.innerHTML = "";
+        }
+      } else if (isDynamic) {
+        const titleEl = document.getElementById("reader-title");
+        const contentEl = document.getElementById("reader-content");
+        if (titleEl) titleEl.textContent = "Artikel tidak ditemukan";
+        if (contentEl) contentEl.innerHTML = "";
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }
+</script>

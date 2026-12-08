@@ -45,11 +45,12 @@ Berdasarkan `DECISIONS.md` dan `astro.config.mjs`:
   - Opsional `demoUrl`, `repoUrl`, `visualLabel`, dan `statusLabel` (dengan preset datalist).
 - **Pratinjau Kartu Langsung:** Menampilkan tampilan kartu secara *real-time* saat mengetik.
 
-### D. Pengelolaan Artikel (Form Lanjutan & Pratinjau)
+### D. Pengelolaan Artikel (WYSIWYG Rich Text Editor & Pratinjau)
 - **Form Tambah / Edit Artikel:**
   - `title` (disertai pratinjau `slug` otomatis), pemilih tanggal native (`<input type="date">`) + tombol **Hari ini**, `category` (preset datalist), `summary` (dengan penghitung karakter `0 / 220`).
-  - **Editor Konten Markdown** dengan toolbar format (`Bold`, `Italic`, `Code`, `H2`, `List`) dan perhitungan estimasi waktu baca (`~X menit baca`).
-- **Pratinjau Daftar Artikel Langsung:** Menampilkan baris artikel secara *real-time*.
+  - **Editor WYSIWYG (`contenteditable`):** Editor teks kaya langsung tanpa perlu menulis sintaks Markdown mentah, dilengkapi toolbar format (**Bold**, *Italic*, Underline, H2, H3, Bullet List, Numbered List, Blockquote, Inline Code, Link, Clear Formatting), penghitung kata, serta estimasi waktu baca otomatis (`~X menit baca`).
+  - **Sanitasi HTML:** Konten hasil WYSIWYG disanitasi otomatis sebelum disimpan ke `localStorage` dan saat dirender di halaman detail artikel.
+- **Pratinjau Daftar Artikel Langsung:** Menampilkan baris artikel secara *real-time* serta tautan langsung untuk membuka halaman baca.
 
 ### D. Sinkronisasi Pratinjau ke Beranda (`/`)
 - Beranda tetap merender HTML statis dari `src/data/home.ts` untuk SEO dan kecepatan muat awal (**0 CLS**).

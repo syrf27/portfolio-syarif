@@ -135,3 +135,100 @@ export function buildTypeScriptSnippet(
 ): string {
   return `export const featuredProjects: FeaturedProject[] = ${JSON.stringify(projects, null, 2)};\n\nexport const latestArticles: LatestArticle[] = ${JSON.stringify(articles, null, 2)};`;
 }
+
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+const ALLOWED_TAGS = new Set([
+  "P",
+  "BR",
+  "H2",
+  "H3",
+  "STRONG",
+  "B",
+  "EM",
+  "I",
+  "U",
+  "UL",
+  "OL",
+  "LI",
+  "BLOCKQUOTE",
+  "CODE",
+  "PRE",
+  "A",
+]);
+
+/**
+ * Sanitizes rich-text HTML produced by the WYSIWYG editor before saving or rendering.
+ */
+export function sanitizeRichHtml(dirtyHtml: string): string {
+  if (typeof DOMParser === "undefined") return dirtyHtml;
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(dirtyHtml, "text/html");
+
+  const cleanNode = (node: Node) => {
+    const children = Array.from(node.childNodes);
+    for (const child of children) {
+      if (child.nodeType === Node.ELEMENT_NODE) {
+        const el = child as HTMLElement;
+        if (!ALLOWED_TAGS.has(el.tagName)) {
+          if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "IFRAME") {
+            el.remove();
+            continue;
+          }
+          // Unwrap disallowed formatting wrappers (e.g. span/div/font) while preserving text
+          cleanNode(el);
+          const frag = doc.createDocumentFragment();
+          while (el.firstChild) frag.appendChild(el.firstChild);
+          el.replaceWith(frag);
+          continue;
+        }
+
+        // Strip all attributes except safe href on <a>
+        for (const attr of Array.from(el.attributes)) {
+          if (el.tagName === "A" && attr.name === "href") {
+            const val = attr.value.trim();
+            if (!/^(https?:\/\/|\/|#)/i.test(val)) {
+              el.removeAttribute("href");
+            }
+          } else {
+            el.removeAttribute(attr.name);
+          }
+        }
+        if (el.tagName === "A" && el.hasAttribute("href")) {
+          const href = el.getAttribute("href") || "";
+          if (/^https?:\/\//i.test(href)) {
+            el.setAttribute("target", "_blank");
+            el.setAttribute("rel", "noopener noreferrer");
+          }
+        }
+        cleanNode(el);
+      }
+    }
+  };
+
+  cleanNode(doc.body);
+  return doc.body.innerHTML;
+}
+
+export function stripHtmlToText(html: string): string {
+  if (typeof DOMParser === "undefined") return html.replace(/<[^>]*>/g, " ");
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  return doc.body.textContent || "";
+}
+
+export const STATIC_ARTICLE_SLUGS = new Set(defaultArticles.map((a) => a.slug));
+
+export function getArticleUrl(article: LatestArticle): string {
+  const slug = article.slug || slugify(article.title) || "artikel";
+  if (STATIC_ARTICLE_SLUGS.has(slug)) {
+    return `/artikel/${slug}`;
+  }
+  return `/artikel/baca?slug=${encodeURIComponent(slug)}`;
+}

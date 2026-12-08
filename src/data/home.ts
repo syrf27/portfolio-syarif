@@ -43,6 +43,7 @@ export interface FeaturedProject {
 }
 
 export interface LatestArticle {
+  slug: string;
   title: string;
   date: string;
   category: string;
@@ -67,10 +68,10 @@ export const siteMeta: SiteMeta = {
     "Portofolio pribadi Muhammad Nur Alfian Syarif: CPNS Pusdiklat BPS RI, lulusan D4 Komputasi Statistik STIS, fokus pada pengembangan aplikasi berskala besar, arsitektur sistem, manajemen risiko TI, dan edukasi pemrograman.",
   navItems: [
     { label: "Beranda", href: "/" },
-    { label: "Keahlian", href: "#keahlian" },
-    { label: "Proyek", href: "#proyek" },
-    { label: "Artikel", href: "#artikel" },
-    { label: "Kontak", href: "#kontak" },
+    { label: "Keahlian", href: "/#keahlian" },
+    { label: "Proyek", href: "/#proyek" },
+    { label: "Artikel", href: "/artikel" },
+    { label: "Kontak", href: "/#kontak" },
   ],
   copyright: "© 2026 Muhammad Nur Alfian Syarif.",
   email: "alfianfurqon27@gmail.com",
@@ -156,28 +157,40 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const latestArticles: LatestArticle[] = [
   {
+    slug: "slot-artikel-arsitektur-sistem",
     title: "[Artikel Pertama — Menunggu Publikasi dari Alfian]",
     date: "Segera Hadir",
     category: "Arsitektur Sistem",
     summary:
       "Slot ini disiapkan untuk tulisan teknis seputar pengembangan sistem, microservices, atau manajemen risiko TI.",
     statusLabel: "Menunggu naskah final",
+    readTime: "1 menit baca",
+    content:
+      "<p>Naskah artikel ini belum diisi. Anda dapat menulis atau menyunting konten lengkapnya langsung melalui <a href=\"/admin\">Admin Panel</a> menggunakan editor WYSIWYG.</p>",
   },
   {
+    slug: "slot-artikel-pengembangan-web",
     title: "[Artikel Kedua — Menunggu Publikasi dari Alfian]",
     date: "Segera Hadir",
     category: "Pengembangan Web",
     summary:
       "Slot ini disiapkan untuk catatan praktik terbaik pengembangan aplikasi web, API, atau pengalaman memimpin tim.",
     statusLabel: "Menunggu naskah final",
+    readTime: "1 menit baca",
+    content:
+      "<p>Naskah artikel ini belum diisi. Anda dapat menulis atau menyunting konten lengkapnya langsung melalui <a href=\"/admin\">Admin Panel</a> menggunakan editor WYSIWYG.</p>",
   },
   {
+    slug: "slot-artikel-edukasi-web3",
     title: "[Artikel Ketiga — Menunggu Publikasi dari Alfian]",
     date: "Segera Hadir",
     category: "Edukasi & Web3",
     summary:
       "Slot ini disiapkan untuk materi pembelajaran pemrograman dari Asah Koding / Asah Class atau eksplorasi Web3.",
     statusLabel: "Menunggu naskah final",
+    readTime: "1 menit baca",
+    content:
+      "<p>Naskah artikel ini belum diisi. Anda dapat menulis atau menyunting konten lengkapnya langsung melalui <a href=\"/admin\">Admin Panel</a> menggunakan editor WYSIWYG.</p>",
   },
 ];
 

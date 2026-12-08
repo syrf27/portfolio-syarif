@@ -1,0 +1,25 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleReader from "@/components/article/ArticleReader.astro";
+import { latestArticles, siteMeta, type LatestArticle } from "@/data/home";
+
+export function getStaticPaths() {
+  return latestArticles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: LatestArticle;
+}
+
+const { article } = Astro.props;
+---
+
+<BaseLayout
+  title={`${article.title} — ${siteMeta.brandName}`}
+  description={article.summary}
+>
+  <ArticleReader article={article} />
+</BaseLayout>

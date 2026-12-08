@@ -1,0 +1,141 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Badge } from "@/components/starwind/badge";
+import { latestArticles, siteMeta } from "@/data/home";
+import { getArticleUrl } from "@/scripts/admin-store";
+---
+
+<BaseLayout
+  title={`Artikel — ${siteMeta.brandName}`}
+  description="Daftar tulisan teknis seputar arsitektur sistem, pengembangan web, manajemen risiko TI, dan edukasi pemrograman."
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+    <div class="mb-10 flex flex-col gap-4 border-b border-border/80 pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div class="space-y-2">
+        <p class="text-xs font-medium tracking-wider text-primary uppercase">Catatan & Tulisan</p>
+        <h1 class="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          Semua Artikel
+        </h1>
+        <p class="max-w-[60ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Kumpulan catatan teknis, studi arsitektur, dan materi edukasi pemrograman.
+        </p>
+      </div>
+
+      <a
+        href="/admin"
+        class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+      >
+        Tulis Artikel di Admin
+      </a>
+    </div>
+
+    <div
+      id="articles-index-list"
+      class="divide-y divide-border/80 rounded-2xl border border-border/80 bg-card/70 shadow-sm"
+    >
+      {
+        latestArticles.map((article) => (
+          <a
+            href={getArticleUrl(article)}
+            class="group flex flex-col gap-3 p-5 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6"
+          >
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono text-xs text-muted-foreground">{article.date}</span>
+                <Badge variant="secondary" size="sm" class="text-muted-foreground">
+                  {article.category}
+                </Badge>
+                {article.readTime && (
+                  <span class="text-xs text-muted-foreground">· {article.readTime}</span>
+                )}
+              </div>
+              <h2 class="text-base font-medium text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                {article.title}
+              </h2>
+              <p class="max-w-[65ch] text-sm leading-relaxed text-muted-foreground">
+                {article.summary}
+              </p>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+              <span>Baca</span>
+              <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import type { LatestArticle } from "@/data/home";
+  import { ARTICLES_STORAGE_KEY, getArticleUrl } from "@/scripts/admin-store";
+
+  try {
+    const raw = localStorage.getItem(ARTICLES_STORAGE_KEY);
+    if (raw) {
+      const items = JSON.parse(raw) as LatestArticle[];
+      const list = document.getElementById("articles-index-list");
+      if (list && Array.isArray(items)) {
+        const rows = items.map((article) => {
+          const link = document.createElement("a");
+          link.href = getArticleUrl(article);
+          link.className =
+            "group flex flex-col gap-3 p-5 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6";
+
+          const left = document.createElement("div");
+          left.className = "space-y-1.5";
+
+          const meta = document.createElement("div");
+          meta.className = "flex flex-wrap items-center gap-2.5";
+
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "font-mono text-xs text-muted-foreground";
+          dateSpan.textContent = article.date || "";
+
+          const catBadge = document.createElement("span");
+          catBadge.className =
+            "inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground";
+          catBadge.textContent = article.category || "";
+
+          meta.append(dateSpan, catBadge);
+
+          if (article.readTime) {
+            const rt = document.createElement("span");
+            rt.className = "text-xs text-muted-foreground";
+            rt.textContent = `· ${article.readTime}`;
+            meta.appendChild(rt);
+          }
+
+          const title = document.createElement("h2");
+          title.className =
+            "text-base font-medium text-foreground transition-colors group-hover:text-primary sm:text-lg";
+          title.textContent = article.title || "";
+
+          const summary = document.createElement("p");
+          summary.className = "max-w-[65ch] text-sm leading-relaxed text-muted-foreground";
+          summary.textContent = article.summary || "";
+
+          left.append(meta, title, summary);
+
+          const right = document.createElement("div");
+          right.className = "flex shrink-0 items-center gap-2 text-xs text-muted-foreground";
+          const status = document.createElement("span");
+          status.textContent = "Baca";
+          const arrow = document.createElement("span");
+          arrow.className = "transition-transform duration-200 group-hover:translate-x-1";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "→";
+          right.append(status, arrow);
+
+          link.append(left, right);
+          return link;
+        });
+        list.replaceChildren(...rows);
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+</script>

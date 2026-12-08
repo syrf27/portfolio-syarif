@@ -1,6 +1,7 @@
 ---
 import { Badge } from "@/components/starwind/badge";
 import { latestArticles } from "@/data/home";
+import { getArticleUrl } from "@/scripts/admin-store";
 ---
 
 <section
@@ -19,15 +20,22 @@ import { latestArticles } from "@/data/home";
       </p>
     </div>
 
-    <p class="text-xs text-muted-foreground">
-      Kelola tulisan di <a href="/admin" class="underline decoration-border underline-offset-4 hover:text-foreground">Admin Panel</a>
-    </p>
+    <a
+      href="/artikel"
+      class="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
+    >
+      <span>Lihat semua artikel</span>
+      <span aria-hidden="true">→</span>
+    </a>
   </div>
 
   <div id="home-articles-list" class="divide-y divide-border/80 rounded-2xl border border-border/80 bg-card/70 shadow-sm">
     {
       latestArticles.map((article) => (
-        <article class="group flex flex-col gap-3 p-5 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+        <a
+          href={getArticleUrl(article)}
+          class="group flex flex-col gap-3 p-5 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6"
+        >
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="font-mono text-xs text-muted-foreground">{article.date}</span>
@@ -50,7 +58,7 @@ import { latestArticles } from "@/data/home";
             <span>{article.statusLabel}</span>
             <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </div>
-        </article>
+        </a>
       ))
     }
   </div>
@@ -58,7 +66,7 @@ import { latestArticles } from "@/data/home";
 
 <script>
   import type { LatestArticle } from "@/data/home";
-  import { ARTICLES_STORAGE_KEY } from "@/scripts/admin-store";
+  import { ARTICLES_STORAGE_KEY, getArticleUrl } from "@/scripts/admin-store";
 
   try {
     const raw = localStorage.getItem(ARTICLES_STORAGE_KEY);
@@ -67,7 +75,8 @@ import { latestArticles } from "@/data/home";
       const list = document.getElementById("home-articles-list");
       if (list && Array.isArray(items)) {
         const rows = items.map((article) => {
-          const row = document.createElement("article");
+          const row = document.createElement("a");
+          row.href = getArticleUrl(article);
           row.className =
             "group flex flex-col gap-3 p-5 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6";
 

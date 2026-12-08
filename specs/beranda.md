@@ -66,11 +66,11 @@ Dalam beberapa detik pertama tanpa harus melakukan scroll atau berinteraksi deng
 
 ### E. Bagian 4 — Artikel Terbaru
 - **Isi:**
-  - **Heading (`<h2>`):** `Tulisan Terbaru` disertai tautan `Lihat semua artikel →` ke halaman daftar artikel.
-  - **2–3 Item Artikel:** Ditampilkan sebagai daftar editorial yang bersih (tidak bersaing visual dengan kartu proyek). Tiap item memuat:
-    - Tanggal terbit & kategori/tag *(opsional)*.
-    - Judul artikel *(placeholder)*.
-    - Ringkasan 1 kalimat *(placeholder)*.
+  - **Heading (`<h2>`):** `Tulisan Terbaru` disertai tautan `Lihat semua artikel →` ke halaman `/artikel`.
+  - **2–3 Item Artikel:** Ditampilkan sebagai daftar editorial yang bersih dan dapat diklik menuju halaman detail artikel (`/artikel/[slug]` atau `/artikel/baca?slug=...`). Tiap item memuat:
+    - Tanggal terbit, kategori/tag, dan estimasi waktu baca *(opsional)*.
+    - Judul artikel.
+    - Ringkasan 1 kalimat.
 
 ### F. Bagian 5 — Ajakan Penutup & Footer
 - **Ajakan Penutup (Closing CTA):**

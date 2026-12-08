@@ -501,27 +501,43 @@ const quickStackTags = [
                 ></textarea>
               </div>
 
-              <!-- Markdown Content with Toolbar -->
+              <!-- WYSIWYG Rich Text Editor -->
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <label for="article-content" class="block text-xs font-medium text-foreground">
-                    Isi Artikel (Markdown — Opsional)
+                  <label for="article-wysiwyg" class="block text-xs font-medium text-foreground">
+                    Isi Artikel (WYSIWYG Rich Text Editor)
                   </label>
                   <span id="article-read-time" class="font-mono text-[11px] text-muted-foreground">~1 menit baca</span>
                 </div>
-                <div class="flex flex-wrap gap-1 rounded-t-md border border-b-0 border-input bg-muted/60 px-2 py-1.5">
-                  <button type="button" data-md-wrap="**" class="rounded px-2 py-0.5 text-xs font-semibold text-foreground hover:bg-background">B</button>
-                  <button type="button" data-md-wrap="*" class="rounded px-2 py-0.5 text-xs italic text-foreground hover:bg-background">I</button>
-                  <button type="button" data-md-wrap="`" class="rounded px-2 py-0.5 font-mono text-xs text-foreground hover:bg-background">Code</button>
-                  <button type="button" data-md-prefix="## " class="rounded px-2 py-0.5 text-xs text-foreground hover:bg-background">H2</button>
-                  <button type="button" data-md-prefix="- " class="rounded px-2 py-0.5 text-xs text-foreground hover:bg-background">List</button>
+                <div
+                  role="toolbar"
+                  aria-label="Alat format teks artikel"
+                  class="flex flex-wrap items-center gap-1 rounded-t-md border border-b-0 border-input bg-muted/60 px-2 py-1.5"
+                >
+                  <button type="button" data-wysiwyg-cmd="bold" title="Tebal (Bold)" class="rounded px-2 py-1 text-xs font-semibold text-foreground hover:bg-background">B</button>
+                  <button type="button" data-wysiwyg-cmd="italic" title="Miring (Italic)" class="rounded px-2 py-1 text-xs italic text-foreground hover:bg-background">I</button>
+                  <button type="button" data-wysiwyg-cmd="underline" title="Garis Bawah (Underline)" class="rounded px-2 py-1 text-xs underline text-foreground hover:bg-background">U</button>
+                  <span class="mx-0.5 h-4 w-px bg-border" aria-hidden="true"></span>
+                  <button type="button" data-wysiwyg-block="H2" title="Heading 2" class="rounded px-2 py-1 text-xs font-medium text-foreground hover:bg-background">H2</button>
+                  <button type="button" data-wysiwyg-block="H3" title="Heading 3" class="rounded px-2 py-1 text-xs font-medium text-foreground hover:bg-background">H3</button>
+                  <button type="button" data-wysiwyg-block="P" title="Paragraf Normal" class="rounded px-2 py-1 text-xs text-foreground hover:bg-background">P</button>
+                  <span class="mx-0.5 h-4 w-px bg-border" aria-hidden="true"></span>
+                  <button type="button" data-wysiwyg-cmd="insertUnorderedList" title="Daftar Poin" class="rounded px-2 py-1 text-xs text-foreground hover:bg-background">• List</button>
+                  <button type="button" data-wysiwyg-cmd="insertOrderedList" title="Daftar Bernomor" class="rounded px-2 py-1 text-xs text-foreground hover:bg-background">1. List</button>
+                  <button type="button" data-wysiwyg-block="BLOCKQUOTE" title="Kutipan" class="rounded px-2 py-1 text-xs text-foreground hover:bg-background">“Quote”</button>
+                  <button type="button" id="wysiwyg-code-btn" title="Inline Code" class="rounded px-2 py-1 font-mono text-xs text-foreground hover:bg-background">&lt;/&gt;</button>
+                  <button type="button" id="wysiwyg-link-btn" title="Sisipkan Tautan" class="rounded px-2 py-1 text-xs text-foreground hover:bg-background">Link</button>
+                  <button type="button" data-wysiwyg-cmd="removeFormat" title="Hapus Format" class="ml-auto rounded px-2 py-1 text-xs text-muted-foreground hover:bg-background hover:text-foreground">Bersihkan</button>
                 </div>
-                <textarea
-                  id="article-content"
-                  rows="5"
-                  placeholder="Tulis isi artikel atau catatan teknis dalam format Markdown..."
-                  class="w-full rounded-b-md border border-input bg-background px-3 py-2 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                ></textarea>
+                <div
+                  id="article-wysiwyg"
+                  contenteditable="true"
+                  role="textbox"
+                  aria-multiline="true"
+                  aria-label="Isi artikel"
+                  data-placeholder="Mulai tulis isi artikel di sini... Gunakan toolbar di atas untuk memformat heading, daftar, kutipan, atau tautan."
+                  class="article-prose min-h-52 max-h-96 overflow-y-auto rounded-b-md border border-input bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary empty:before:pointer-events-none empty:before:text-muted-foreground empty:before:content-[attr(data-placeholder)]"
+                ></div>
               </div>
 
               <div class="space-y-1.5">
@@ -578,15 +594,19 @@ const quickStackTags = [
     buildExportJson,
     buildTypeScriptSnippet,
     clearAdminPassword,
+    getArticleUrl,
     hasAdminPassword,
     isAdminSessionUnlocked,
     loadArticles,
     loadProjects,
     lockAdminSession,
     resetAllAdminData,
+    sanitizeRichHtml,
     saveArticles,
     saveProjects,
     setAdminPassword,
+    slugify,
+    stripHtmlToText,
     verifyAdminPassword,
   } from "@/scripts/admin-store";
 
@@ -897,32 +917,29 @@ const quickStackTags = [
   const articleCategory = document.getElementById("article-category") as HTMLInputElement | null;
   const articleSummary = document.getElementById("article-summary") as HTMLTextAreaElement | null;
   const articleSummaryCount = document.getElementById("article-summary-count");
-  const articleContent = document.getElementById("article-content") as HTMLTextAreaElement | null;
+  const articleWysiwyg = document.getElementById("article-wysiwyg") as HTMLDivElement | null;
   const articleReadTime = document.getElementById("article-read-time");
   const articleStatus = document.getElementById("article-status") as HTMLInputElement | null;
   const articleLivePreview = document.getElementById("article-live-preview");
   const articlesList = document.getElementById("articles-list");
 
-  const computeReadTime = (text: string) => {
-    const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const computeReadTime = (plainText: string) => {
+    const words = plainText.trim().split(/\s+/).filter(Boolean).length;
     const mins = Math.max(1, Math.ceil(words / 180));
     return `${mins} menit baca`;
   };
 
   const updateArticlePreview = () => {
     if (articleSlugPreview) {
-      const slug = (articleTitle?.value || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, "")
-        .trim()
-        .replace(/\s+/g, "-");
+      const slug = slugify(articleTitle?.value || "");
       articleSlugPreview.textContent = `slug: ${slug || "-"}`;
     }
     if (articleSummaryCount && articleSummary) {
       articleSummaryCount.textContent = `${articleSummary.value.length} / 220`;
     }
-    if (articleReadTime && articleContent) {
-      articleReadTime.textContent = `~${computeReadTime(articleContent.value)}`;
+    if (articleReadTime && articleWysiwyg) {
+      const plain = articleWysiwyg.textContent || "";
+      articleReadTime.textContent = `~${computeReadTime(plain)}`;
     }
     if (!articleLivePreview) return;
     articleLivePreview.replaceChildren();
@@ -948,9 +965,10 @@ const quickStackTags = [
     articleLivePreview.append(meta, t, s);
   };
 
-  [articleTitle, articleDate, articleCategory, articleSummary, articleContent, articleStatus].forEach((el) =>
+  [articleTitle, articleDate, articleCategory, articleSummary, articleStatus].forEach((el) =>
     el?.addEventListener("input", updateArticlePreview),
   );
+  articleWysiwyg?.addEventListener("input", updateArticlePreview);
 
   document.getElementById("article-today-btn")?.addEventListener("click", () => {
     if (articleDate) {
@@ -959,33 +977,48 @@ const quickStackTags = [
     }
   });
 
-  // Simple Markdown toolbar helpers
-  document.querySelectorAll("[data-md-wrap]").forEach((btn) => {
+  // WYSIWYG Toolbar commands
+  document.querySelectorAll("[data-wysiwyg-cmd]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (!articleContent) return;
-      const wrap = btn.getAttribute("data-md-wrap") || "**";
-      const start = articleContent.selectionStart;
-      const end = articleContent.selectionEnd;
-      const selected = articleContent.value.slice(start, end) || "teks";
-      articleContent.setRangeText(`${wrap}${selected}${wrap}`, start, end, "select");
-      articleContent.focus();
+      const cmd = btn.getAttribute("data-wysiwyg-cmd");
+      if (!cmd || !articleWysiwyg) return;
+      articleWysiwyg.focus();
+      document.execCommand(cmd, false);
       updateArticlePreview();
     });
   });
 
-  document.querySelectorAll("[data-md-prefix]").forEach((btn) => {
+  document.querySelectorAll("[data-wysiwyg-block]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (!articleContent) return;
-      const prefix = btn.getAttribute("data-md-prefix") || "- ";
-      const start = articleContent.selectionStart;
-      articleContent.setRangeText(`\n${prefix}`, start, start, "end");
-      articleContent.focus();
+      const tag = btn.getAttribute("data-wysiwyg-block");
+      if (!tag || !articleWysiwyg) return;
+      articleWysiwyg.focus();
+      document.execCommand("formatBlock", false, tag);
       updateArticlePreview();
     });
+  });
+
+  document.getElementById("wysiwyg-code-btn")?.addEventListener("click", () => {
+    if (!articleWysiwyg) return;
+    articleWysiwyg.focus();
+    const sel = window.getSelection();
+    const text = sel?.toString() || "kode";
+    document.execCommand("insertHTML", false, `<code>${text.replace(/</g, "&lt;")}</code>&nbsp;`);
+    updateArticlePreview();
+  });
+
+  document.getElementById("wysiwyg-link-btn")?.addEventListener("click", () => {
+    if (!articleWysiwyg) return;
+    const url = window.prompt("Masukkan URL tautan (https://...):", "https://");
+    if (!url || !/^(https?:\/\/|\/)/i.test(url.trim())) return;
+    articleWysiwyg.focus();
+    document.execCommand("createLink", false, url.trim());
+    updateArticlePreview();
   });
 
   const resetArticleForm = () => {
     articleForm?.reset();
+    if (articleWysiwyg) articleWysiwyg.innerHTML = "";
     if (articleEditIndex) articleEditIndex.value = "-1";
     if (articleFormHeading) articleFormHeading.textContent = "Tambah Artikel Baru";
     if (articleCancelEdit) articleCancelEdit.hidden = true;
@@ -1153,7 +1186,7 @@ const quickStackTags = [
           }
           if (articleCategory) articleCategory.value = art.category;
           if (articleSummary) articleSummary.value = art.summary;
-          if (articleContent) articleContent.value = art.content || "";
+          if (articleWysiwyg) articleWysiwyg.innerHTML = sanitizeRichHtml(art.content || "");
           if (articleStatus) articleStatus.value = art.statusLabel;
           if (articleFormHeading) articleFormHeading.textContent = `Edit Artikel: ${art.title}`;
           if (articleCancelEdit) articleCancelEdit.hidden = false;
@@ -1161,6 +1194,13 @@ const quickStackTags = [
           articleTitle?.focus();
         }),
       );
+
+      const readLink = document.createElement("a");
+      readLink.href = getArticleUrl(art);
+      readLink.textContent = "Baca ↗";
+      readLink.className =
+        "rounded border border-border bg-background px-2.5 py-1 text-xs text-primary transition-colors hover:bg-muted";
+      actions.appendChild(readLink);
 
       if (idx > 0) {
         actions.appendChild(
@@ -1226,23 +1266,32 @@ const quickStackTags = [
 
   articleForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-    const contentText = articleContent?.value.trim() || "";
+    const rawHtml = articleWysiwyg?.innerHTML.trim() || "";
+    const cleanHtml = rawHtml ? sanitizeRichHtml(rawHtml) : "";
+    const plainText = stripHtmlToText(cleanHtml).trim();
+    const titleVal = articleTitle?.value.trim() || "Artikel Tanpa Judul";
+    const existingIdx = Number(articleEditIndex?.value ?? -1);
+    const existingSlug =
+      existingIdx >= 0 && existingIdx < articles.length ? articles[existingIdx].slug : undefined;
+
     const item: LatestArticle = {
-      title: articleTitle?.value.trim() || "Artikel Tanpa Judul",
+      slug: existingSlug || slugify(titleVal) || `artikel-${Date.now()}`,
+      title: titleVal,
       date: articleDate?.value || new Date().toISOString().slice(0, 10),
       category: articleCategory?.value.trim() || "Umum",
       summary: articleSummary?.value.trim() || "",
       statusLabel: articleStatus?.value.trim() || "Terbit",
-      ...(contentText ? { content: contentText, readTime: computeReadTime(contentText) } : {}),
+      ...(plainText
+        ? { content: cleanHtml, readTime: computeReadTime(plainText) }
+        : {}),
     };
 
-    const idx = Number(articleEditIndex?.value ?? -1);
-    if (idx >= 0 && idx < articles.length) {
-      articles[idx] = item;
+    if (existingIdx >= 0 && existingIdx < articles.length) {
+      articles[existingIdx] = item;
       showStatus(`Artikel "${item.title}" berhasil diperbarui.`);
     } else {
       articles.unshift(item);
-      showStatus(`Artikel "${item.title}" ditambahkan dan siap dipratinjau di Beranda.`);
+      showStatus(`Artikel "${item.title}" ditambahkan dan siap dibaca.`);
     }
     saveArticles(articles);
     resetArticleForm();

@@ -1,0 +1,13 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleReader from "@/components/article/ArticleReader.astro";
+import { siteMeta } from "@/data/home";
+---
+
+<BaseLayout
+  title={`Baca Artikel — ${siteMeta.brandName}`}
+  description="Halaman pembaca artikel portofolio."
+  noIndex={true}
+>
+  <ArticleReader dynamicSlugLookup={true} />
+</BaseLayout>

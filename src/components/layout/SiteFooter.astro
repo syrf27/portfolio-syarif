@@ -6,7 +6,23 @@ import { siteMeta } from "@/data/home";
   <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
     <div class="space-y-1">
       <p class="text-sm text-foreground">{siteMeta.copyright}</p>
-      <p class="text-xs text-muted-foreground">{siteMeta.externalLinksNote}</p>
+      <p class="text-xs text-muted-foreground">
+        <a
+          href={`mailto:${siteMeta.email}`}
+          class="transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+        >
+          {siteMeta.email}
+        </a>
+        <span aria-hidden="true"> · </span>
+        <a
+          href={siteMeta.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+        >
+          LinkedIn
+        </a>
+      </p>
     </div>
 
     <nav aria-label="Navigasi footer">

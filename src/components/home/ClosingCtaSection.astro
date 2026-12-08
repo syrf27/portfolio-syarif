@@ -16,12 +16,21 @@ import { closingCta } from "@/data/home";
       <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
         {closingCta.description}
       </p>
-      <p class="text-xs text-muted-foreground">{closingCta.contactPlaceholder}</p>
+      <p class="text-xs text-muted-foreground">{closingCta.contactNote}</p>
     </div>
 
-    <div class="mt-6 shrink-0 lg:mt-0">
+    <div class="mt-6 flex flex-wrap items-center gap-3 shrink-0 lg:mt-0">
       <Button href={closingCta.primaryCta.href} variant="primary" size="md">
         {closingCta.primaryCta.label}
+      </Button>
+      <Button
+        href={closingCta.secondaryCta.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="outline"
+        size="md"
+      >
+        {closingCta.secondaryCta.label}
       </Button>
     </div>
   </div>

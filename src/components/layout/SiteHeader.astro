@@ -9,49 +9,96 @@ import { siteMeta } from "@/data/home";
       class="inline-flex items-center gap-2 rounded-md px-1 py-1 text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
     >
       <span class="size-2 rounded-full bg-primary" aria-hidden="true"></span>
-      <span>{siteMeta.ownerPlaceholder}</span>
+      <span>{siteMeta.brandName}</span>
     </a>
 
-    <nav aria-label="Navigasi utama" class="hidden md:block">
-      <ul class="flex items-center gap-1">
-        {
-          siteMeta.navItems.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <div class="flex items-center gap-2">
+      <nav aria-label="Navigasi utama" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+          {
+            siteMeta.navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
 
-    <button
-      type="button"
-      id="mobile-menu-toggle"
-      aria-expanded="false"
-      aria-controls="mobile-menu-panel"
-      aria-label="Buka menu navigasi"
-      class="inline-flex size-10 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline md:hidden"
-    >
-      <svg
-        class="size-5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+      <button
+        type="button"
+        id="theme-toggle"
+        aria-label="Ganti ke tema terang"
+        aria-pressed="true"
+        title="Ganti tema (Terang / Gelap)"
+        class="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
       >
-        <path d="M4 7h16"></path>
-        <path d="M4 12h16"></path>
-        <path d="M4 17h16"></path>
-      </svg>
-    </button>
+        <svg
+          data-theme-icon="sun"
+          class="hidden size-4 text-amber-500 dark:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg
+          data-theme-icon="moon"
+          class="block size-4 text-primary dark:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <span data-theme-label class="hidden sm:inline">Gelap</span>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+        aria-label="Buka menu navigasi"
+        class="inline-flex size-9 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline md:hidden"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <div
@@ -80,6 +127,37 @@ import { siteMeta } from "@/data/home";
 </header>
 
 <script>
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeLabel = themeToggle?.querySelector("[data-theme-label]");
+
+  const syncThemeUi = (isDark: boolean) => {
+    if (!themeToggle) return;
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap",
+    );
+    if (themeLabel) {
+      themeLabel.textContent = isDark ? "Gelap" : "Terang";
+    }
+  };
+
+  syncThemeUi(document.documentElement.classList.contains("dark"));
+
+  themeToggle?.addEventListener("click", () => {
+    const nextDark = !document.documentElement.classList.contains("dark");
+    const nextTheme = nextDark ? "dark" : "light";
+    document.documentElement.classList.toggle("dark", nextDark);
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem("theme", nextTheme);
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+    syncThemeUi(nextDark);
+    window.dispatchEvent(new CustomEvent("theme-change", { detail: { theme: nextTheme } }));
+  });
+
   const toggleBtn = document.getElementById("mobile-menu-toggle");
   const panel = document.getElementById("mobile-menu-panel");
 

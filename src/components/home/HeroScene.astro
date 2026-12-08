@@ -9,65 +9,66 @@ const { caption } = Astro.props;
 <figure class="space-y-2.5">
   <div
     id="hero-3d-container"
-    class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-black/30 lg:aspect-square"
+    class="relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/10 dark:shadow-black/35 lg:aspect-square"
   >
-    <!-- Subtle architectural grid backdrop -->
+    <!-- Subtle architectural grid backdrop (adapts to light & dark theme) -->
     <div
-      class="pointer-events-none absolute inset-0 opacity-35"
-      style="background-image: radial-gradient(circle at 50% 45%, rgba(96, 165, 250, 0.16), transparent 62%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 32px 32px, 32px 32px;"
+      class="pointer-events-none absolute inset-0 opacity-60 dark:opacity-40"
+      style="background-image: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 64%), linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px); background-size: 100% 100%, 32px 32px, 32px 32px;"
       aria-hidden="true"
     ></div>
 
     <!-- Static fallback / poster (shown immediately, on mobile, reduced-motion, or WebGL error) -->
     <div
       id="hero-3d-fallback"
-      class="absolute inset-0 flex items-center justify-center p-8 transition-opacity duration-500"
+      class="absolute inset-0 flex items-center justify-center p-6 transition-opacity duration-500"
       aria-hidden="true"
     >
       <svg
         viewBox="0 0 320 320"
-        class="h-full max-h-64 w-full max-w-64 text-primary/80"
+        class="h-full max-h-68 w-full max-w-68"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <ellipse
-          cx="160"
-          cy="160"
-          rx="112"
-          ry="44"
-          transform="rotate(-22 160 160)"
-          stroke="currentColor"
-          stroke-opacity="0.45"
+        <!-- Isometric plaza platform -->
+        <polygon
+          points="160,96 276,162 160,228 44,162"
+          class="fill-muted stroke-border"
+          stroke-width="2"
+        />
+        <polygon
+          points="44,162 160,228 160,248 44,182"
+          class="fill-secondary stroke-border"
           stroke-width="1.5"
         />
         <polygon
-          points="160,64 236,112 220,208 160,256 100,208 84,112"
-          fill="#18202c"
-          stroke="currentColor"
-          stroke-opacity="0.7"
+          points="276,162 160,228 160,248 276,182"
+          class="fill-muted/80 stroke-border"
           stroke-width="1.5"
         />
-        <polyline
-          points="160,64 160,160 236,112"
-          stroke="currentColor"
-          stroke-opacity="0.45"
-          stroke-width="1.2"
-        />
-        <polyline
-          points="84,112 160,160 160,256"
-          stroke="currentColor"
-          stroke-opacity="0.45"
-          stroke-width="1.2"
-        />
-        <line
-          x1="100"
-          y1="208"
-          x2="220"
-          y2="208"
-          stroke="currentColor"
-          stroke-opacity="0.25"
-          stroke-width="1"
-        />
+
+        <!-- Central data diamond -->
+        <polygon points="160,118 176,138 160,158 144,138" class="fill-primary/80" />
+
+        <!-- Character 1 (left) -->
+        <g transform="translate(105, 134)">
+          <rect x="-7" y="14" width="14" height="18" rx="3" fill="#3b82f6" />
+          <circle cx="0" cy="7" r="7" fill="#f1c27d" />
+          <polygon points="0,-10 5,-4 0,2 -5,-4" fill="#38bdf8" />
+        </g>
+
+        <!-- Character 2 (right) -->
+        <g transform="translate(212, 136)">
+          <rect x="-7" y="14" width="14" height="18" rx="3" fill="#10b981" />
+          <circle cx="0" cy="7" r="7" fill="#e0ac69" />
+        </g>
+
+        <!-- Character 3 (front) -->
+        <g transform="translate(160, 166)">
+          <rect x="-7" y="14" width="14" height="18" rx="3" fill="#f59e0b" />
+          <circle cx="0" cy="7" r="7" fill="#c68642" />
+          <polygon points="0,-10 5,-4 0,2 -5,-4" fill="#fbbf24" />
+        </g>
       </svg>
     </div>
 
@@ -75,14 +76,26 @@ const { caption } = Astro.props;
     <canvas
       id="hero-3d-canvas"
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500"
+      class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500"
     ></canvas>
 
+    <!-- Status HUD -->
     <div
-      class="pointer-events-none absolute bottom-3 left-3 rounded-md border border-border/80 bg-background/80 px-2.5 py-1 text-[11px] text-muted-foreground backdrop-blur-sm"
+      class="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-md border border-border/80 bg-background/85 px-2.5 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur-sm"
     >
+      <span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
       <span id="hero-3d-mode-label">Visual statis</span>
     </div>
+
+    <!-- Keyboard-accessible gamified boost button -->
+    <button
+      type="button"
+      id="hero-3d-boost-btn"
+      hidden
+      class="absolute right-3 bottom-3 rounded-md border border-border/80 bg-background/85 px-2.5 py-1 text-[11px] font-medium text-foreground backdrop-blur-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+    >
+      Sapa Karakter ✨
+    </button>
   </div>
 
   <figcaption class="text-xs text-muted-foreground">
@@ -95,6 +108,7 @@ const { caption } = Astro.props;
   const canvas = document.getElementById("hero-3d-canvas") as HTMLCanvasElement | null;
   const fallback = document.getElementById("hero-3d-fallback");
   const modeLabel = document.getElementById("hero-3d-mode-label");
+  const boostBtn = document.getElementById("hero-3d-boost-btn") as HTMLButtonElement | null;
 
   const initScene = async () => {
     if (!container || !canvas || !fallback) return;
@@ -103,6 +117,7 @@ const { caption } = Astro.props;
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
 
     if (prefersReducedMotion || !isDesktop) {
+      container.classList.remove("cursor-pointer");
       if (modeLabel) {
         modeLabel.textContent = prefersReducedMotion
           ? "Mode gerak dikurangi"
@@ -111,21 +126,36 @@ const { caption } = Astro.props;
       return;
     }
 
+    const triggerBoostRef = { trigger: () => {} };
+
     try {
       const { mountHeroScene } = await import("@/scripts/hero-scene");
       const cleanup = mountHeroScene({
         container,
         canvas,
+        triggerBoostRef,
         onReady: () => {
           canvas.classList.remove("opacity-0");
           fallback.classList.add("opacity-0");
-          if (modeLabel) modeLabel.textContent = "3D Interaktif (Placeholder)";
+          if (modeLabel) modeLabel.textContent = "Simulasi Aktif • 6 Karakter";
+          if (boostBtn) boostBtn.hidden = false;
+        },
+        onInteract: (count) => {
+          if (modeLabel) {
+            modeLabel.textContent = `Simulasi Aktif • XP +${count}`;
+          }
         },
         onFallback: () => {
           canvas.classList.add("opacity-0");
           fallback.classList.remove("opacity-0");
+          if (boostBtn) boostBtn.hidden = true;
           if (modeLabel) modeLabel.textContent = "Fallback statis";
         },
+      });
+
+      boostBtn?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        triggerBoostRef.trigger();
       });
 
       window.addEventListener("pagehide", cleanup, { once: true });

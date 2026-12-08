@@ -4,12 +4,13 @@ export interface NavItem {
 }
 
 export interface SiteMeta {
-  ownerPlaceholder: string;
+  brandName: string;
   title: string;
   description: string;
   navItems: NavItem[];
   copyright: string;
-  externalLinksNote: string;
+  email: string;
+  linkedinUrl: string;
 }
 
 export interface HeroData {
@@ -49,14 +50,15 @@ export interface ClosingCtaData {
   heading: string;
   description: string;
   primaryCta: NavItem;
-  contactPlaceholder: string;
+  secondaryCta: NavItem;
+  contactNote: string;
 }
 
 export const siteMeta: SiteMeta = {
-  ownerPlaceholder: "Alfian [Nama Lengkap / Handle]",
-  title: "Alfian — Portofolio Pribadi [Peran Utama]",
+  brandName: "Alfian Syarif",
+  title: "Muhammad Nur Alfian Syarif — Pengembang Sistem & Arsitektur Web",
   description:
-    "Portofolio pribadi [Nama Pemilik]: profil singkat, fokus keahlian, proyek pilihan, dan tulisan terbaru.",
+    "Portofolio pribadi Muhammad Nur Alfian Syarif: CPNS Pusdiklat BPS RI, lulusan D4 Komputasi Statistik STIS, fokus pada pengembangan aplikasi berskala besar, arsitektur sistem, manajemen risiko TI, dan edukasi pemrograman.",
   navItems: [
     { label: "Beranda", href: "/" },
     { label: "Keahlian", href: "#keahlian" },
@@ -64,16 +66,16 @@ export const siteMeta: SiteMeta = {
     { label: "Artikel", href: "#artikel" },
     { label: "Kontak", href: "#kontak" },
   ],
-  copyright: "© 2026 [Nama Pemilik]. Seluruh konten menunggu konfirmasi data final.",
-  externalLinksNote:
-    "Tautan GitHub, LinkedIn, dan email akan ditambahkan setelah dikonfirmasi.",
+  copyright: "© 2026 Muhammad Nur Alfian Syarif.",
+  email: "alfianfurqon27@gmail.com",
+  linkedinUrl: "https://id.linkedin.com/in/muhammad-nur-alfian-syarif",
 };
 
 export const heroData: HeroData = {
-  eyebrow: "[Status / Lokasi — Opsional]",
-  headline: "[Nama Pemilik] — [Peran / Fokus Utama]",
+  eyebrow: "CPNS Pusdiklat BPS RI • Jakarta, Indonesia",
+  headline: "Muhammad Nur Alfian Syarif",
   subheadline:
-    "[Placeholder bio singkat 1–2 kalimat: jelaskan bidang kerja utama dan jenis karya yang dibangun tanpa klaim generik.]",
+    "Lulusan D4 Komputasi Statistik Politeknik Statistika STIS yang berfokus pada pengembangan aplikasi berskala besar, arsitektur microservices, manajemen risiko TI, eksplorasi Web3, serta edukasi pemrograman melalui Asah Class dan Asah Koding.",
   primaryCta: {
     label: "Lihat Proyek",
     href: "#proyek",
@@ -82,94 +84,102 @@ export const heroData: HeroData = {
     label: "Hubungi",
     href: "#kontak",
   },
-  sceneCaption: "Pratinjau 3D placeholder — siap diganti aset Blender (.glb) & render statis.",
+  sceneCaption:
+    "Simulasi 3D interaktif — arahkan kursor untuk melihat sudut pandang atau klik karakter untuk interaksi.",
 };
 
 export const expertiseItems: ExpertiseItem[] = [
   {
-    title: "[Fokus Keahlian 1]",
+    title: "Pengembangan Aplikasi & Arsitektur Sistem",
     description:
-      "[Placeholder deskripsi 1–2 kalimat mengenai cakupan kerja dan pendekatan pada bidang keahlian pertama.]",
-    tools: ["[Alat 1]", "[Alat 2]", "[Alat 3]"],
+      "Merancang dan membangun aplikasi web berskala besar berbasis microservices, pengelolaan endpoint API, basis data relasional maupun NoSQL, serta penerapan keamanan dan skalabilitas sistem.",
+    tools: ["TypeScript", "Next.js", "Node.js", "Laravel", "Spring Boot", "PostgreSQL"],
   },
   {
-    title: "[Fokus Keahlian 2]",
+    title: "Infrastruktur, Integrasi AI & Web3",
     description:
-      "[Placeholder deskripsi 1–2 kalimat mengenai cakupan kerja dan pendekatan pada bidang keahlian kedua.]",
-    tools: ["[Alat 1]", "[Alat 2]", "[Alat 3]"],
+      "Mendukung keandalan layanan dan infrastruktur TI, mengintegrasikan layanan kecerdasan buatan untuk fitur pembelajaran, serta mengeksplorasi pengembangan smart contract.",
+    tools: ["Docker", "Linux", "MongoDB", "MySQL", "Solidity", "Git"],
   },
   {
-    title: "[Fokus Keahlian 3]",
+    title: "Kepemimpinan Teknis, Risiko TI & Edukasi",
     description:
-      "[Placeholder deskripsi 1–2 kalimat mengenai cakupan kerja dan pendekatan pada bidang keahlian ketiga.]",
-    tools: ["[Alat 1]", "[Alat 2]", "[Alat 3]"],
+      "Memimpin tim pengembang web, melakukan code review, menyusun strategi mitigasi risiko TI, serta aktif mengajar algoritma dan pemrograman bagi komunitas maupun umum.",
+    tools: ["Code Review", "Manajemen Risiko TI", "Asah Class", "Asah Koding"],
   },
 ];
 
 export const featuredProjects: FeaturedProject[] = [
   {
-    title: "[Judul Proyek Pilihan 1]",
-    role: "[Peran Anda]",
-    year: "[Tahun]",
+    title: "LMS New Generation (LMS NG) — BPS RI",
+    role: "Fullstack Developer Intern",
+    year: "2025 – Sekarang",
     summary:
-      "[Placeholder ringkasan 1–2 kalimat: konteks masalah yang diselesaikan dan kontribusi nyata Anda.]",
-    tags: ["[Teknologi 1]", "[Teknologi 2]", "[Teknologi 3]"],
-    visualLabel: "Placeholder visual proyek (rasio 16:10)",
-    statusLabel: "Halaman detail proyek menyusul",
+      "Merancang arsitektur microservices untuk mendukung beban concurrent tinggi hingga ratusan ribu pengguna, mengintegrasikan layanan AI untuk pembelajaran, serta membangun endpoint backend dan antarmuka frontend.",
+    tags: ["Microservices", "AI Integration", "Backend API", "Frontend"],
+    visualLabel: "Arsitektur LMS NG • BPS RI",
+    statusLabel: "Studi kasus detail menyusul",
   },
   {
-    title: "[Judul Proyek Pilihan 2]",
-    role: "[Peran Anda]",
-    year: "[Tahun]",
+    title: "Asah Koding & Asah Class",
+    role: "Founder & Tutor",
+    year: "2022 – Sekarang",
     summary:
-      "[Placeholder ringkasan 1–2 kalimat: konteks masalah yang diselesaikan dan kontribusi nyata Anda.]",
-    tags: ["[Teknologi 1]", "[Teknologi 2]", "[Teknologi 3]"],
-    visualLabel: "Placeholder visual proyek (rasio 16:10)",
-    statusLabel: "Halaman detail proyek menyusul",
+      "Mendirikan platform edukasi pemrograman dan kelas intensif Algoritma & Struktur Data, serta membantu lebih dari 10 organisasi dan pelaku bisnis melalui penyediaan aplikasi dan bot kustom.",
+    tags: ["Edukasi Pemrograman", "Aplikasi Kustom", "Bot Otomasi"],
+    visualLabel: "Platform Edukasi & Solusi Digital",
+    statusLabel: "Studi kasus detail menyusul",
   },
   {
-    title: "[Judul Proyek Pilihan 3]",
-    role: "[Peran Anda]",
-    year: "[Tahun]",
+    title: "Sistem Pemilihan UKM & Portal BEM POLSTAT STIS",
+    role: "Koordinator Biro Digitasi",
+    year: "2023 – 2024",
     summary:
-      "[Placeholder ringkasan 1–2 kalimat: konteks masalah yang diselesaikan dan kontribusi nyata Anda.]",
-    tags: ["[Teknologi 1]", "[Teknologi 2]", "[Teknologi 3]"],
-    visualLabel: "Placeholder visual proyek (rasio 16:10)",
-    statusLabel: "Halaman detail proyek menyusul",
+      "Memimpin tim dalam pengelolaan website organisasi, pembaruan data, refactoring kode program, serta mengakomodasi sistem pemilihan UKM bagi mahasiswa tingkat 1 dan 2.",
+    tags: ["Web Development", "Refactoring", "Sistem Pemilihan"],
+    visualLabel: "Portal Organisasi & Pemilihan UKM",
+    statusLabel: "Studi kasus detail menyusul",
   },
 ];
 
 export const latestArticles: LatestArticle[] = [
   {
-    title: "[Judul Artikel Terbaru 1]",
-    date: "[YYYY-MM-DD]",
-    category: "[Kategori]",
-    summary: "[Placeholder ringkasan 1 kalimat mengenai topik atau catatan teknis yang dibahas.]",
-    statusLabel: "Halaman artikel menyusul",
+    title: "[Artikel Pertama — Menunggu Publikasi dari Alfian]",
+    date: "Segera Hadir",
+    category: "Arsitektur Sistem",
+    summary:
+      "Slot ini disiapkan untuk tulisan teknis seputar pengembangan sistem, microservices, atau manajemen risiko TI.",
+    statusLabel: "Menunggu naskah final",
   },
   {
-    title: "[Judul Artikel Terbaru 2]",
-    date: "[YYYY-MM-DD]",
-    category: "[Kategori]",
-    summary: "[Placeholder ringkasan 1 kalimat mengenai topik atau catatan teknis yang dibahas.]",
-    statusLabel: "Halaman artikel menyusul",
+    title: "[Artikel Kedua — Menunggu Publikasi dari Alfian]",
+    date: "Segera Hadir",
+    category: "Pengembangan Web",
+    summary:
+      "Slot ini disiapkan untuk catatan praktik terbaik pengembangan aplikasi web, API, atau pengalaman memimpin tim.",
+    statusLabel: "Menunggu naskah final",
   },
   {
-    title: "[Judul Artikel Terbaru 3]",
-    date: "[YYYY-MM-DD]",
-    category: "[Kategori]",
-    summary: "[Placeholder ringkasan 1 kalimat mengenai topik atau catatan teknis yang dibahas.]",
-    statusLabel: "Halaman artikel menyusul",
+    title: "[Artikel Ketiga — Menunggu Publikasi dari Alfian]",
+    date: "Segera Hadir",
+    category: "Edukasi & Web3",
+    summary:
+      "Slot ini disiapkan untuk materi pembelajaran pemrograman dari Asah Koding / Asah Class atau eksplorasi Web3.",
+    statusLabel: "Menunggu naskah final",
   },
 ];
 
 export const closingCta: ClosingCtaData = {
   heading: "Ingin berdiskusi atau berkolaborasi?",
   description:
-    "[Placeholder ajakan singkat untuk menghubungi Anda terkait proyek, peran, atau diskusi teknis.]",
+    "Terbuka untuk diskusi seputar pengembangan aplikasi web, arsitektur sistem, manajemen risiko TI, maupun kolaborasi edukasi pemrograman.",
   primaryCta: {
-    label: "Kirim Pesan [Email Placeholder]",
-    href: "#kontak",
+    label: "Kirim Email",
+    href: "mailto:alfianfurqon27@gmail.com",
   },
-  contactPlaceholder: "Email / tautan kontak akan diisi setelah dikonfirmasi oleh Alfian.",
+  secondaryCta: {
+    label: "LinkedIn",
+    href: "https://id.linkedin.com/in/muhammad-nur-alfian-syarif",
+  },
+  contactNote: "Jakarta, Indonesia • alfianfurqon27@gmail.com",
 };

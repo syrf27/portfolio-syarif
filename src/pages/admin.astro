@@ -1,0 +1,747 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Badge } from "@/components/starwind/badge";
+import { Button } from "@/components/starwind/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/starwind/card";
+---
+
+<BaseLayout
+  title="Admin Panel — Kelola Artikel & Showcase"
+  description="Panel pengelolaan konten artikel dan showcase proyek portofolio."
+  noIndex={true}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+    <!-- Top Header & Global Actions -->
+    <div class="mb-8 flex flex-col gap-5 border-b border-border/80 pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="space-y-2">
+        <Badge variant="outline" size="sm" eyebrow={true} class="text-muted-foreground">
+          Admin Panel • Local-First
+        </Badge>
+        <h1 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          Kelola Artikel & Showcase
+        </h1>
+        <p class="max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+          Tambah, ubah, atau susun ulang daftar proyek dan artikel. Perubahan langsung tersimpan di
+          browser untuk pratinjau di Beranda, lalu dapat diekspor ke JSON atau kode TypeScript
+          untuk dipublikasikan ke <code class="rounded bg-muted px-1.5 py-0.5 text-xs">src/data/home.ts</code>.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <Button href="/" variant="outline" size="sm">
+          Lihat Beranda
+        </Button>
+        <Button type="button" id="admin-copy-ts" variant="outline" size="sm">
+          Salin Data TS
+        </Button>
+        <Button type="button" id="admin-export-json" variant="primary" size="sm">
+          Unduh JSON
+        </Button>
+        <label
+          for="admin-import-file"
+          class="inline-flex h-9 cursor-pointer items-center justify-center rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-within:ring-2 focus-within:ring-outline"
+        >
+          Impor JSON
+          <input
+            id="admin-import-file"
+            type="file"
+            accept="application/json,.json"
+            class="sr-only"
+          />
+        </label>
+        <Button type="button" id="admin-reset-btn" variant="ghost" size="sm" class="text-muted-foreground">
+          Reset Bawaan
+        </Button>
+      </div>
+    </div>
+
+    <!-- Live Status Banner -->
+    <div
+      id="admin-status-banner"
+      role="status"
+      aria-live="polite"
+      hidden
+      class="mb-6 rounded-lg border border-primary/40 bg-primary/10 px-4 py-2.5 text-sm text-foreground"
+    ></div>
+
+    <!-- Content Type Tabs -->
+    <div role="tablist" aria-label="Jenis konten" class="mb-6 flex items-center gap-2">
+      <button
+        type="button"
+        role="tab"
+        id="tab-projects"
+        aria-selected="true"
+        aria-controls="panel-projects"
+        class="rounded-md border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+      >
+        Showcase Proyek (<span id="count-projects">0</span>)
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-articles"
+        aria-selected="false"
+        aria-controls="panel-articles"
+        class="rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+      >
+        Artikel (<span id="count-articles">0</span>)
+      </button>
+    </div>
+
+    <!-- Panel: Showcase Proyek -->
+    <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+      <Card class="h-fit border-border/80 bg-card/85">
+        <CardHeader>
+          <CardTitle id="project-form-heading" class="text-lg">Tambah Proyek Baru</CardTitle>
+          <CardDescription>
+            Isi detail proyek yang ingin ditampilkan pada bagian Showcase di Beranda.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="project-form" class="space-y-4">
+            <input type="hidden" id="project-edit-index" value="-1" />
+
+            <div class="space-y-1.5">
+              <label for="project-title" class="block text-xs font-medium text-foreground">
+                Judul Proyek *
+              </label>
+              <input
+                id="project-title"
+                type="text"
+                required
+                placeholder="Contoh: LMS New Generation — BPS RI"
+                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="space-y-1.5">
+                <label for="project-role" class="block text-xs font-medium text-foreground">
+                  Peran *
+                </label>
+                <input
+                  id="project-role"
+                  type="text"
+                  required
+                  placeholder="Contoh: Fullstack Developer"
+                  class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="project-year" class="block text-xs font-medium text-foreground">
+                  Tahun *
+                </label>
+                <input
+                  id="project-year"
+                  type="text"
+                  required
+                  placeholder="Contoh: 2025 – Sekarang"
+                  class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="project-summary" class="block text-xs font-medium text-foreground">
+                Ringkasan Konteks & Kontribusi *
+              </label>
+              <textarea
+                id="project-summary"
+                rows="3"
+                required
+                placeholder="Jelaskan masalah yang diselesaikan dan kontribusi nyata Anda..."
+                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              ></textarea>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="project-tags" class="block text-xs font-medium text-foreground">
+                Teknologi (pisahkan dengan koma)
+              </label>
+              <input
+                id="project-tags"
+                type="text"
+                placeholder="Microservices, TypeScript, Next.js, PostgreSQL"
+                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="space-y-1.5">
+                <label for="project-visual" class="block text-xs font-medium text-foreground">
+                  Label Visual (16:10)
+                </label>
+                <input
+                  id="project-visual"
+                  type="text"
+                  placeholder="Arsitektur Sistem • BPS RI"
+                  class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="project-status" class="block text-xs font-medium text-foreground">
+                  Status / Catatan Footer
+                </label>
+                <input
+                  id="project-status"
+                  type="text"
+                  placeholder="Studi kasus detail menyusul"
+                  class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <Button type="submit" id="project-submit-btn" variant="primary" size="md">
+                Simpan Proyek
+              </Button>
+              <Button
+                type="button"
+                id="project-cancel-edit"
+                variant="ghost"
+                size="md"
+                hidden
+              >
+                Batal Edit
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-foreground">Daftar Showcase Proyek</h2>
+          <span class="text-xs text-muted-foreground">Urutan tampil di Beranda</span>
+        </div>
+        <div id="projects-list" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- Panel: Artikel -->
+    <div
+      id="panel-articles"
+      role="tabpanel"
+      aria-labelledby="tab-articles"
+      hidden
+      class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]"
+    >
+      <Card class="h-fit border-border/80 bg-card/85">
+        <CardHeader>
+          <CardTitle id="article-form-heading" class="text-lg">Tambah Artikel Baru</CardTitle>
+          <CardDescription>
+            Buat draf atau publikasi catatan teknis untuk bagian Tulisan Terbaru.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="article-form" class="space-y-4">
+            <input type="hidden" id="article-edit-index" value="-1" />
+
+            <div class="space-y-1.5">
+              <label for="article-title" class="block text-xs font-medium text-foreground">
+                Judul Artikel *
+              </label>
+              <input
+                id="article-title"
+                type="text"
+                required
+                placeholder="Contoh: Merancang Arsitektur Microservices untuk Beban Tinggi"
+                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="space-y-1.5">
+                <label for="article-date" class="block text-xs font-medium text-foreground">
+                  Tanggal (YYYY-MM-DD) *
+                </label>
+                <input
+                  id="article-date"
+                  type="text"
+                  required
+                  placeholder="2026-12-08"
+                  class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="article-category" class="block text-xs font-medium text-foreground">
+                  Kategori *
+                </label>
+                <input
+                  id="article-category"
+                  type="text"
+                  required
+                  placeholder="Arsitektur Sistem"
+                  class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="article-summary" class="block text-xs font-medium text-foreground">
+                Ringkasan Singkat *
+              </label>
+              <textarea
+                id="article-summary"
+                rows="3"
+                required
+                placeholder="Ringkasan 1–2 kalimat mengenai topik yang dibahas..."
+                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              ></textarea>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="article-status" class="block text-xs font-medium text-foreground">
+                Status Artikel
+              </label>
+              <input
+                id="article-status"
+                type="text"
+                placeholder="Terbit / Draf / Halaman artikel menyusul"
+                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <Button type="submit" id="article-submit-btn" variant="primary" size="md">
+                Simpan Artikel
+              </Button>
+              <Button
+                type="button"
+                id="article-cancel-edit"
+                variant="ghost"
+                size="md"
+                hidden
+              >
+                Batal Edit
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-foreground">Daftar Artikel</h2>
+          <span class="text-xs text-muted-foreground">Urutan tampil di Beranda</span>
+        </div>
+        <div id="articles-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import type { FeaturedProject, LatestArticle } from "@/data/home";
+  import {
+    buildExportJson,
+    buildTypeScriptSnippet,
+    loadArticles,
+    loadProjects,
+    resetAllAdminData,
+    saveArticles,
+    saveProjects,
+  } from "@/scripts/admin-store";
+
+  let projects: FeaturedProject[] = loadProjects();
+  let articles: LatestArticle[] = loadArticles();
+
+  const statusBanner = document.getElementById("admin-status-banner");
+  const countProjects = document.getElementById("count-projects");
+  const countArticles = document.getElementById("count-articles");
+
+  const showStatus = (message: string) => {
+    if (!statusBanner) return;
+    statusBanner.textContent = message;
+    statusBanner.hidden = false;
+    window.setTimeout(() => {
+      statusBanner.hidden = true;
+    }, 4000);
+  };
+
+  // Tabs
+  const tabProjects = document.getElementById("tab-projects");
+  const tabArticles = document.getElementById("tab-articles");
+  const panelProjects = document.getElementById("panel-projects");
+  const panelArticles = document.getElementById("panel-articles");
+
+  const switchTab = (target: "projects" | "articles") => {
+    const isProjects = target === "projects";
+    tabProjects?.setAttribute("aria-selected", String(isProjects));
+    tabArticles?.setAttribute("aria-selected", String(!isProjects));
+
+    if (panelProjects) panelProjects.hidden = !isProjects;
+    if (panelArticles) panelArticles.hidden = isProjects;
+
+    const activeClasses = ["border-primary", "bg-primary", "text-primary-foreground"];
+    const idleClasses = ["border-border", "bg-card", "text-muted-foreground"];
+
+    if (isProjects) {
+      tabProjects?.classList.add(...activeClasses);
+      tabProjects?.classList.remove(...idleClasses);
+      tabArticles?.classList.remove(...activeClasses);
+      tabArticles?.classList.add(...idleClasses);
+    } else {
+      tabArticles?.classList.add(...activeClasses);
+      tabArticles?.classList.remove(...idleClasses);
+      tabProjects?.classList.remove(...activeClasses);
+      tabProjects?.classList.add(...idleClasses);
+    }
+  };
+
+  tabProjects?.addEventListener("click", () => switchTab("projects"));
+  tabArticles?.addEventListener("click", () => switchTab("articles"));
+
+  // Form elements: Projects
+  const projectForm = document.getElementById("project-form") as HTMLFormElement | null;
+  const projectEditIndex = document.getElementById("project-edit-index") as HTMLInputElement | null;
+  const projectFormHeading = document.getElementById("project-form-heading");
+  const projectCancelEdit = document.getElementById("project-cancel-edit") as HTMLButtonElement | null;
+  const projectTitle = document.getElementById("project-title") as HTMLInputElement | null;
+  const projectRole = document.getElementById("project-role") as HTMLInputElement | null;
+  const projectYear = document.getElementById("project-year") as HTMLInputElement | null;
+  const projectSummary = document.getElementById("project-summary") as HTMLTextAreaElement | null;
+  const projectTags = document.getElementById("project-tags") as HTMLInputElement | null;
+  const projectVisual = document.getElementById("project-visual") as HTMLInputElement | null;
+  const projectStatus = document.getElementById("project-status") as HTMLInputElement | null;
+  const projectsList = document.getElementById("projects-list");
+
+  const resetProjectForm = () => {
+    projectForm?.reset();
+    if (projectEditIndex) projectEditIndex.value = "-1";
+    if (projectFormHeading) projectFormHeading.textContent = "Tambah Proyek Baru";
+    if (projectCancelEdit) projectCancelEdit.hidden = true;
+  };
+
+  // Form elements: Articles
+  const articleForm = document.getElementById("article-form") as HTMLFormElement | null;
+  const articleEditIndex = document.getElementById("article-edit-index") as HTMLInputElement | null;
+  const articleFormHeading = document.getElementById("article-form-heading");
+  const articleCancelEdit = document.getElementById("article-cancel-edit") as HTMLButtonElement | null;
+  const articleTitle = document.getElementById("article-title") as HTMLInputElement | null;
+  const articleDate = document.getElementById("article-date") as HTMLInputElement | null;
+  const articleCategory = document.getElementById("article-category") as HTMLInputElement | null;
+  const articleSummary = document.getElementById("article-summary") as HTMLTextAreaElement | null;
+  const articleStatus = document.getElementById("article-status") as HTMLInputElement | null;
+  const articlesList = document.getElementById("articles-list");
+
+  const resetArticleForm = () => {
+    articleForm?.reset();
+    if (articleEditIndex) articleEditIndex.value = "-1";
+    if (articleFormHeading) articleFormHeading.textContent = "Tambah Artikel Baru";
+    if (articleCancelEdit) articleCancelEdit.hidden = true;
+  };
+
+  const makeActionButton = (label: string, onClick: () => void, danger = false) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = label;
+    btn.className = danger
+      ? "rounded border border-border px-2.5 py-1 text-xs text-red-500 transition-colors hover:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline"
+      : "rounded border border-border bg-background px-2.5 py-1 text-xs text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline";
+    btn.addEventListener("click", onClick);
+    return btn;
+  };
+
+  const renderProjectsList = () => {
+    if (countProjects) countProjects.textContent = String(projects.length);
+    if (!projectsList) return;
+    projectsList.replaceChildren();
+
+    if (projects.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground";
+      empty.textContent = "Belum ada proyek. Tambahkan proyek baru melalui form di samping.";
+      projectsList.appendChild(empty);
+      return;
+    }
+
+    projects.forEach((proj, idx) => {
+      const card = document.createElement("div");
+      card.className = "rounded-xl border border-border/80 bg-card/80 p-4 space-y-2.5";
+
+      const meta = document.createElement("div");
+      meta.className = "flex items-center justify-between gap-2 text-xs text-muted-foreground";
+      const roleSpan = document.createElement("span");
+      roleSpan.textContent = proj.role;
+      const yearSpan = document.createElement("span");
+      yearSpan.textContent = proj.year;
+      meta.append(roleSpan, yearSpan);
+
+      const title = document.createElement("h3");
+      title.className = "text-base font-semibold text-foreground";
+      title.textContent = proj.title;
+
+      const summary = document.createElement("p");
+      summary.className = "text-xs leading-relaxed text-muted-foreground";
+      summary.textContent = proj.summary;
+
+      const tagsWrap = document.createElement("div");
+      tagsWrap.className = "flex flex-wrap gap-1.5";
+      proj.tags.forEach((tag) => {
+        const badge = document.createElement("span");
+        badge.className = "rounded border border-border px-2 py-0.5 text-[11px] text-muted-foreground";
+        badge.textContent = tag;
+        tagsWrap.appendChild(badge);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "flex flex-wrap items-center gap-2 pt-1";
+
+      actions.appendChild(
+        makeActionButton("Edit", () => {
+          if (projectEditIndex) projectEditIndex.value = String(idx);
+          if (projectTitle) projectTitle.value = proj.title;
+          if (projectRole) projectRole.value = proj.role;
+          if (projectYear) projectYear.value = proj.year;
+          if (projectSummary) projectSummary.value = proj.summary;
+          if (projectTags) projectTags.value = proj.tags.join(", ");
+          if (projectVisual) projectVisual.value = proj.visualLabel;
+          if (projectStatus) projectStatus.value = proj.statusLabel;
+          if (projectFormHeading) projectFormHeading.textContent = `Edit Proyek: ${proj.title}`;
+          if (projectCancelEdit) projectCancelEdit.hidden = false;
+          projectTitle?.focus();
+        }),
+      );
+
+      if (idx > 0) {
+        actions.appendChild(
+          makeActionButton("↑ Naik", () => {
+            [projects[idx - 1], projects[idx]] = [projects[idx], projects[idx - 1]];
+            saveProjects(projects);
+            renderProjectsList();
+            showStatus("Urutan proyek diperbarui.");
+          }),
+        );
+      }
+
+      actions.appendChild(
+        makeActionButton(
+          "Hapus",
+          () => {
+            projects.splice(idx, 1);
+            saveProjects(projects);
+            if (Number(projectEditIndex?.value) === idx) resetProjectForm();
+            renderProjectsList();
+            showStatus("Proyek dihapus dari pratinjau lokal.");
+          },
+          true,
+        ),
+      );
+
+      card.append(meta, title, summary, tagsWrap, actions);
+      projectsList.appendChild(card);
+    });
+  };
+
+  const renderArticlesList = () => {
+    if (countArticles) countArticles.textContent = String(articles.length);
+    if (!articlesList) return;
+    articlesList.replaceChildren();
+
+    if (articles.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground";
+      empty.textContent = "Belum ada artikel. Tambahkan artikel baru melalui form di samping.";
+      articlesList.appendChild(empty);
+      return;
+    }
+
+    articles.forEach((art, idx) => {
+      const card = document.createElement("div");
+      card.className = "rounded-xl border border-border/80 bg-card/80 p-4 space-y-2.5";
+
+      const meta = document.createElement("div");
+      meta.className = "flex flex-wrap items-center gap-2 text-xs text-muted-foreground";
+      const dateSpan = document.createElement("span");
+      dateSpan.className = "font-mono";
+      dateSpan.textContent = art.date;
+      const catSpan = document.createElement("span");
+      catSpan.className = "rounded bg-muted px-2 py-0.5";
+      catSpan.textContent = art.category;
+      const statusSpan = document.createElement("span");
+      statusSpan.className = "ml-auto";
+      statusSpan.textContent = art.statusLabel;
+      meta.append(dateSpan, catSpan, statusSpan);
+
+      const title = document.createElement("h3");
+      title.className = "text-base font-semibold text-foreground";
+      title.textContent = art.title;
+
+      const summary = document.createElement("p");
+      summary.className = "text-xs leading-relaxed text-muted-foreground";
+      summary.textContent = art.summary;
+
+      const actions = document.createElement("div");
+      actions.className = "flex flex-wrap items-center gap-2 pt-1";
+
+      actions.appendChild(
+        makeActionButton("Edit", () => {
+          if (articleEditIndex) articleEditIndex.value = String(idx);
+          if (articleTitle) articleTitle.value = art.title;
+          if (articleDate) articleDate.value = art.date;
+          if (articleCategory) articleCategory.value = art.category;
+          if (articleSummary) articleSummary.value = art.summary;
+          if (articleStatus) articleStatus.value = art.statusLabel;
+          if (articleFormHeading) articleFormHeading.textContent = `Edit Artikel: ${art.title}`;
+          if (articleCancelEdit) articleCancelEdit.hidden = false;
+          articleTitle?.focus();
+        }),
+      );
+
+      if (idx > 0) {
+        actions.appendChild(
+          makeActionButton("↑ Naik", () => {
+            [articles[idx - 1], articles[idx]] = [articles[idx], articles[idx - 1]];
+            saveArticles(articles);
+            renderArticlesList();
+            showStatus("Urutan artikel diperbarui.");
+          }),
+        );
+      }
+
+      actions.appendChild(
+        makeActionButton(
+          "Hapus",
+          () => {
+            articles.splice(idx, 1);
+            saveArticles(articles);
+            if (Number(articleEditIndex?.value) === idx) resetArticleForm();
+            renderArticlesList();
+            showStatus("Artikel dihapus dari pratinjau lokal.");
+          },
+          true,
+        ),
+      );
+
+      card.append(meta, title, summary, actions);
+      articlesList.appendChild(card);
+    });
+  };
+
+  // Submit handlers
+  projectForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const item: FeaturedProject = {
+      title: projectTitle?.value.trim() || "Proyek Tanpa Judul",
+      role: projectRole?.value.trim() || "Developer",
+      year: projectYear?.value.trim() || "2026",
+      summary: projectSummary?.value.trim() || "",
+      tags: (projectTags?.value || "")
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean),
+      visualLabel: projectVisual?.value.trim() || "Pratinjau Proyek (16:10)",
+      statusLabel: projectStatus?.value.trim() || "Studi kasus detail menyusul",
+    };
+
+    const idx = Number(projectEditIndex?.value ?? -1);
+    if (idx >= 0 && idx < projects.length) {
+      projects[idx] = item;
+      showStatus(`Proyek "${item.title}" berhasil diperbarui.`);
+    } else {
+      projects.unshift(item);
+      showStatus(`Proyek "${item.title}" ditambahkan dan siap dipratinjau di Beranda.`);
+    }
+    saveProjects(projects);
+    resetProjectForm();
+    renderProjectsList();
+  });
+
+  articleForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const item: LatestArticle = {
+      title: articleTitle?.value.trim() || "Artikel Tanpa Judul",
+      date: articleDate?.value.trim() || new Date().toISOString().slice(0, 10),
+      category: articleCategory?.value.trim() || "Umum",
+      summary: articleSummary?.value.trim() || "",
+      statusLabel: articleStatus?.value.trim() || "Draf",
+    };
+
+    const idx = Number(articleEditIndex?.value ?? -1);
+    if (idx >= 0 && idx < articles.length) {
+      articles[idx] = item;
+      showStatus(`Artikel "${item.title}" berhasil diperbarui.`);
+    } else {
+      articles.unshift(item);
+      showStatus(`Artikel "${item.title}" ditambahkan dan siap dipratinjau di Beranda.`);
+    }
+    saveArticles(articles);
+    resetArticleForm();
+    renderArticlesList();
+  });
+
+  projectCancelEdit?.addEventListener("click", resetProjectForm);
+  articleCancelEdit?.addEventListener("click", resetArticleForm);
+
+  // Export JSON / Copy TS / Import / Reset
+  document.getElementById("admin-export-json")?.addEventListener("click", () => {
+    const json = buildExportJson(projects, articles);
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `portfolio-content-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    showStatus("File JSON berhasil diunduh.");
+  });
+
+  document.getElementById("admin-copy-ts")?.addEventListener("click", async () => {
+    const snippet = buildTypeScriptSnippet(projects, articles);
+    try {
+      await navigator.clipboard.writeText(snippet);
+      showStatus("Potongan kode TypeScript disalin ke clipboard.");
+    } catch {
+      showStatus("Gagal menyalin otomatis. Gunakan Unduh JSON sebagai alternatif.");
+    }
+  });
+
+  const importInput = document.getElementById("admin-import-file") as HTMLInputElement | null;
+  importInput?.addEventListener("change", async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      if (Array.isArray(parsed.featuredProjects)) {
+        projects = parsed.featuredProjects;
+        saveProjects(projects);
+      }
+      if (Array.isArray(parsed.latestArticles)) {
+        articles = parsed.latestArticles;
+        saveArticles(articles);
+      }
+      renderProjectsList();
+      renderArticlesList();
+      showStatus("Data JSON berhasil diimpor.");
+    } catch {
+      showStatus("Format file JSON tidak valid.");
+    } finally {
+      importInput.value = "";
+    }
+  });
+
+  document.getElementById("admin-reset-btn")?.addEventListener("click", () => {
+    const defaults = resetAllAdminData();
+    projects = defaults.projects;
+    articles = defaults.articles;
+    resetProjectForm();
+    resetArticleForm();
+    renderProjectsList();
+    renderArticlesList();
+    showStatus("Data dikembalikan ke bawaan awal.");
+  });
+
+  renderProjectsList();
+  renderArticlesList();
+</script>

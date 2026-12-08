@@ -24,7 +24,7 @@ import { latestArticles } from "@/data/home";
     </p>
   </div>
 
-  <div class="divide-y divide-border/80 rounded-xl border border-border/80 bg-card/50">
+  <div id="home-articles-list" class="divide-y divide-border/80 rounded-xl border border-border/80 bg-card/50">
     {
       latestArticles.map((article) => (
         <article class="flex flex-col gap-3 p-5 transition-colors hover:bg-muted/30 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:p-6">
@@ -47,3 +47,60 @@ import { latestArticles } from "@/data/home";
     }
   </div>
 </section>
+
+<script>
+  import type { LatestArticle } from "@/data/home";
+  import { ARTICLES_STORAGE_KEY } from "@/scripts/admin-store";
+
+  try {
+    const raw = localStorage.getItem(ARTICLES_STORAGE_KEY);
+    if (raw) {
+      const items = JSON.parse(raw) as LatestArticle[];
+      const list = document.getElementById("home-articles-list");
+      if (list && Array.isArray(items)) {
+        const rows = items.map((article) => {
+          const row = document.createElement("article");
+          row.className =
+            "flex flex-col gap-3 p-5 transition-colors hover:bg-muted/30 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:p-6";
+
+          const left = document.createElement("div");
+          left.className = "space-y-1.5";
+
+          const meta = document.createElement("div");
+          meta.className = "flex flex-wrap items-center gap-2.5";
+
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "font-mono text-xs text-muted-foreground";
+          dateSpan.textContent = article.date || "";
+
+          const catBadge = document.createElement("span");
+          catBadge.className =
+            "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium text-muted-foreground";
+          catBadge.textContent = article.category || "";
+
+          meta.append(dateSpan, catBadge);
+
+          const title = document.createElement("h3");
+          title.className = "text-base font-medium text-foreground sm:text-lg";
+          title.textContent = article.title || "";
+
+          const summary = document.createElement("p");
+          summary.className = "max-w-[65ch] text-sm leading-relaxed text-muted-foreground";
+          summary.textContent = article.summary || "";
+
+          left.append(meta, title, summary);
+
+          const status = document.createElement("span");
+          status.className = "shrink-0 text-xs text-muted-foreground";
+          status.textContent = article.statusLabel || "";
+
+          row.append(left, status);
+          return row;
+        });
+        list.replaceChildren(...rows);
+      }
+    }
+  } catch {
+    // Ignore invalid storage data
+  }
+</script>

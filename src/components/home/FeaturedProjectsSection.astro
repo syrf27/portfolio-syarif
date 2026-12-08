@@ -32,7 +32,7 @@ import { featuredProjects } from "@/data/home";
     </p>
   </div>
 
-  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  <div id="home-projects-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {
       featuredProjects.map((project) => (
         <Card class="h-full overflow-hidden border-border/80 bg-card/80 pt-0 transition-colors hover:border-primary/40">
@@ -72,3 +72,78 @@ import { featuredProjects } from "@/data/home";
     }
   </div>
 </section>
+
+<script>
+  import type { FeaturedProject } from "@/data/home";
+  import { PROJECTS_STORAGE_KEY } from "@/scripts/admin-store";
+
+  try {
+    const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+    if (raw) {
+      const items = JSON.parse(raw) as FeaturedProject[];
+      const grid = document.getElementById("home-projects-grid");
+      if (grid && Array.isArray(items)) {
+        const cards = items.map((project) => {
+          const card = document.createElement("div");
+          card.className =
+            "bg-card/80 text-card-foreground flex flex-col gap-6 rounded-xl border border-border/80 shadow-sm h-full overflow-hidden pt-0 transition-colors hover:border-primary/40";
+
+          const visual = document.createElement("div");
+          visual.className =
+            "flex aspect-[16/10] w-full items-center justify-center border-b border-border/70 bg-muted/60 px-4 text-center";
+          visual.setAttribute("aria-label", project.visualLabel || "");
+          const visualText = document.createElement("span");
+          visualText.className = "text-xs text-muted-foreground";
+          visualText.textContent = project.visualLabel || "";
+          visual.appendChild(visualText);
+
+          const header = document.createElement("div");
+          header.className = "flex flex-col space-y-2 px-6 pt-5";
+          const metaRow = document.createElement("div");
+          metaRow.className = "flex items-center justify-between gap-2 text-xs text-muted-foreground";
+          const roleSpan = document.createElement("span");
+          roleSpan.textContent = project.role || "";
+          const yearSpan = document.createElement("span");
+          yearSpan.textContent = project.year || "";
+          metaRow.append(roleSpan, yearSpan);
+
+          const title = document.createElement("h3");
+          title.className = "text-lg font-semibold leading-none tracking-tight text-foreground";
+          title.textContent = project.title || "";
+
+          const desc = document.createElement("p");
+          desc.className = "text-sm leading-relaxed text-muted-foreground";
+          desc.textContent = project.summary || "";
+
+          header.append(metaRow, title, desc);
+
+          const content = document.createElement("div");
+          content.className = "px-6 pt-0";
+          const tagsWrap = document.createElement("div");
+          tagsWrap.className = "flex flex-wrap gap-2";
+          (project.tags || []).forEach((tag) => {
+            const badge = document.createElement("span");
+            badge.className =
+              "inline-flex items-center rounded-md border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground";
+            badge.textContent = tag;
+            tagsWrap.appendChild(badge);
+          });
+          content.appendChild(tagsWrap);
+
+          const footer = document.createElement("div");
+          footer.className = "mt-auto flex items-center border-t border-border/60 px-6 pt-4 pb-6";
+          const status = document.createElement("span");
+          status.className = "text-xs text-muted-foreground";
+          status.textContent = project.statusLabel || "";
+          footer.appendChild(status);
+
+          card.append(visual, header, content, footer);
+          return card;
+        });
+        grid.replaceChildren(...cards);
+      }
+    }
+  } catch {
+    // Ignore invalid storage data
+  }
+</script>

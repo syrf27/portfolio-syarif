@@ -1,10 +1,10 @@
 # Spesifikasi Fitur: Beranda
 
-**Status:** Draft untuk ditinjau  
-**Tanggal:** 2026-12-07  
-**Cakupan:** Halaman Beranda (`/`) saja  
+**Status:** Diimplementasikan (Fase 2 — Data CV, 2 Tema, Simulasi Karakter 3D, & Sinkronisasi Admin)  
+**Tanggal:** 2026-12-08  
+**Cakupan:** Halaman Beranda (`/`)  
 
-> **Catatan Kondisi Proyek:** Saat spesifikasi ini ditulis, repositori baru berisi `AGENTS.md`, `PROJECT_BRIEF.md`, dan `DECISIONS.md` (belum ada `package.json`, `astro.config.*`, maupun kode sumber). Bagian teknis di bawah disusun agar kompatibel dengan rencana stack Astro + TypeScript + Starwind + Blender/Three.js, tanpa mengunci API Starwind atau detail implementasi yang belum diverifikasi di proyek.
+> **Catatan Kondisi Proyek:** Proyek telah diinisialisasi dengan Astro, TypeScript, Starwind UI, Tailwind CSS v4, dan Three.js. Data profil, keahlian, dan proyek utama telah diisi dari `Curriculum Vitae New Alfian_signed.pdf`. Dukungan 2 tema (Terang & Gelap), animasi 3D simulasi karakter interaktif di Hero, serta sinkronisasi pratinjau lokal dari `/admin` telah aktif.
 
 ---
 
@@ -87,11 +87,11 @@ Dalam beberapa detik pertama tanpa harus melakukan scroll atau berinteraksi deng
 - **Karakter:** Editorial-modern, tenang, rapi, dan percaya diri (*quiet confidence*).
 - **Prinsip:** Ruang kosong (*whitespace*) yang lega agar tipografi, karya, dan elemen 3D terasa bernapas. Hindari dekorasi berlebihan yang membuat situs tampak seperti template generik atau demo efek semata.
 
-### Warna *(Asumsi Awal — Perlu Konfirmasi Pemilik)*
-Dua opsi palet yang dapat dipilih (akan diimplementasikan melalui CSS variables / token tema yang kompatibel dengan Starwind):
-- **Opsi 1 (Default diusulkan — Gelap Elegan):** Latar utama gelap pekat netral (misal `#0B0D10`), permukaan kartu sedikit lebih terang (`#141820`), teks utama putih hangat (`#F3F4F6`), teks sekunder abu-abu netral (`#9CA3AF`), dan satu warna aksen terukur (misal biru-abu atau amber lembut) untuk fokus interaksi dan pencahayaan 3D.
-- **Opsi 2 (Terang Editorial):** Latar kertas hangat (`#F8F7F4`), permukaan kartu putih bersih (`#FFFFFF`), teks utama gelap (`#141619`), teks sekunder (`#525866`), dan satu warna aksen terukur.
-- **Syarat wajib:** Seluruh kombinasi teks dan latar harus memenuhi kontras minimal WCAG AA (`>= 4.5:1` untuk teks normal, `>= 3:1` untuk teks besar/elemen UI).
+### Warna *(Diimplementasikan — Dual Theme Toggle)*
+Dua palet tema aktif dan dapat dialihkan langsung melalui tombol tema di header (`localStorage` + `prefers-color-scheme`):
+- **Tema Gelap (Default/Opsional):** Latar utama gelap pekat netral (`#0B0D10`), permukaan kartu (`#13161C`), teks utama (`#F3F4F6`), teks sekunder (`#9CA3AF`), dan aksen biru (`#60A5FA`).
+- **Tema Terang:** Latar putih bersih, permukaan kartu terang, teks gelap (`neutral-950`), teks sekunder (`neutral-600`), dan aksen biru (`blue-700`).
+- **Syarat wajib:** Seluruh kombinasi teks dan latar memenuhi kontras minimal WCAG AA (`>= 4.5:1` untuk teks normal, `>= 3:1` untuk teks besar/elemen UI).
 
 ### Tipografi *(Asumsi Awal)*
 - Maksimal 2 keluarga font utama (+ 1 monospace opsional untuk tanggal/tag teknis):
@@ -123,17 +123,12 @@ Dua opsi palet yang dapat dipilih (akan diimplementasikan melalui CSS variables 
 - Kartu proyek dan item artikel memiliki state hover dan `focus-visible` yang jelas namun halus (misal perubahan warna border, garis bawah animasi ringan, atau pergeseran mikro pada ikon panah).
 - Transisi CSS singkat (`150ms–250ms`, easing halus) dan tidak menghalangi klik.
 
-### Opsi Penggunaan 3D (Blender + Three.js)
-Scene 3D ditempatkan **hanya pada area Hero** (atau satu bagian terfokus) agar tidak membebani seluruh halaman. Berikut tiga opsi tingkat interaksi untuk dipilih:
-
-1. **Opsi A — Aksen Ambient Terkontrol *(Direkomendasikan)***
-   - Objek/komposisi 3D dari Blender berputar sangat lambat secara halus dan merespons posisi pointer secara subtil (*subtle parallax/tilt*).
-   - Kelebihan: Ringan, elegan, tidak mengganggu scroll atau pembacaan teks.
-2. **Opsi B — Responsif terhadap Scroll**
-   - Objek 3D mengubah sudut kamera atau orientasi secara halus mengikuti progres scroll di area Hero, lalu berhenti saat melewati Hero.
-   - Kelebihan: Terasa menyatu dengan narasi halaman.
-3. **Opsi C — Eksplorasi Ringan (Drag-to-Rotate Terbatas)**
-   - Pengunjung dapat memutar objek 3D dengan drag (dengan batas sudut agar objek tetap terlihat baik), tanpa zoom yang mengganggu scroll halaman.
+### Opsi Penggunaan 3D (Three.js — Simulasi Karakter Interaktif)
+Scene 3D ditempatkan **hanya pada area Hero** agar tidak membebani seluruh halaman. Implementasi aktif menggunakan **Simulasi Karakter (People Simulation) Bergaya Gamifikasi**:
+- Diorama plaza 3D dengan 6 karakter *low-poly* yang berjalan di jalur plaza, mengetik di meja kerja, dan berdiskusi.
+- **Interaksi:** Pointer hover memberikan *parallax tilt* halus; klik pada karakter atau menekan tombol aksesibel **Sapa Karakter ✨** memicu animasi lompat, partikel XP, dan penghitung interaksi.
+- **Adaptasi Tema:** Pencahayaan, warna platform, dan lampu jalan menyesuaikan otomatis saat pengguna berpindah antara tema Terang dan Gelap.
+- Tetap siap diganti/diperkaya dengan aset `.glb` dari Blender bila diperlukan.
 
 ### Perilaku 3D di Mobile
 - **Rekomendasi default:** Pada perangkat mobile/layar sempit (`< 768px`), tampilkan **gambar render statis** hasil ekspor langsung dari Blender (format WebP/AVIF dengan pencahayaan identik dengan scene 3D) atau versi scene 3D ultra-ringan tanpa interaksi drag yang berisiko bentrok dengan gestur scroll sentuh.

@@ -16,4 +16,7 @@ Target waktu/perangkat	Belum diputuskan	Pertimbangkan mobile dan reduced motion;
 
 Log perubahan keputusan
 Tambahkan catatan singkat setiap kali keputusan penting berubah:
-- YYYY-MM-DD — keputusan lama → keputusan baru — alasan.
+- 2026-12-08 — Placeholder identitas/keahlian/proyek → Diisi dari `Curriculum Vitae New Alfian_signed.pdf` — Data CV sudah tersedia; daftar artikel dan tautan demo/repo proyek tetap menunggu input pemilik.
+- 2026-12-08 — Tema tunggal → Dual theme (Terang & Gelap) — Pengguna meminta dukungan 2 tema aktif di Beranda dengan penyimpanan `localStorage`.
+- 2026-12-08 — Placeholder 3D geometris → Simulasi karakter 3D interaktif (Three.js) — Pengguna menginginkan animasi header bertema simulasi orang/gamifikasi yang lebih menarik.
+- 2026-12-08 — Belum ada pengelola konten → Admin Panel (`/admin`) fase 1 berbasis *local-first* (`localStorage` + Ekspor JSON/TypeScript) — Situs masih bersifat statis tanpa database/backend, sehingga `/admin` dibuat tanpa menambah dependensi server/CMS eksternal.

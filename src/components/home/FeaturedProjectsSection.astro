@@ -14,7 +14,7 @@ import { featuredProjects } from "@/data/home";
 <section
   id="proyek"
   aria-labelledby="projects-heading"
-  class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-20 lg:px-8"
+  class="reveal-section mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-20 lg:px-8"
 >
   <div class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
     <div class="max-w-2xl space-y-2">
@@ -28,34 +28,95 @@ import { featuredProjects } from "@/data/home";
     </div>
 
     <p class="text-xs text-muted-foreground">
-      Daftar proyek lengkap akan terhubung ke halaman Showcase.
+      Dikelola melalui <a href="/admin" class="underline decoration-border underline-offset-4 hover:text-foreground">Admin Panel</a>
     </p>
   </div>
 
   <div id="home-projects-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {
-      featuredProjects.map((project) => (
-        <Card class="h-full overflow-hidden border-border/80 bg-card/80 pt-0 transition-colors hover:border-primary/40">
+      featuredProjects.map((project, idx) => (
+        <Card class="group h-full overflow-hidden border-border/80 bg-card/85 pt-0 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-lg hover:shadow-primary/5">
+          <!-- Crafted miniature UI/architecture preview (16:10) -->
           <div
-            class="flex aspect-[16/10] w-full items-center justify-center border-b border-border/70 bg-muted/60 px-4 text-center"
+            class="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-border/70 bg-muted/50 p-4"
             aria-label={project.visualLabel}
           >
-            <span class="text-xs text-muted-foreground">{project.visualLabel}</span>
+            <div
+              class="pointer-events-none absolute inset-0 bg-dot-grid opacity-55 transition-transform duration-500 group-hover:scale-105"
+              aria-hidden="true"
+            ></div>
+            <div
+              class="pointer-events-none absolute -right-8 -bottom-8 h-32 w-32 rounded-full bg-primary/15 blur-2xl transition-opacity duration-300 group-hover:opacity-90"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="size-2 rounded-full bg-border"></span>
+                <span class="size-2 rounded-full bg-border"></span>
+                <span class="size-2 rounded-full bg-primary/60"></span>
+              </div>
+              <span class="rounded border border-border/80 bg-background/80 px-2 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
+                0{idx + 1}
+              </span>
+            </div>
+
+            <div class="relative my-auto flex items-center justify-center py-2" aria-hidden="true">
+              {idx % 3 === 0 && (
+                <div class="flex items-center gap-3">
+                  <div class="rounded-lg border border-border bg-card/90 px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground shadow-sm">
+                    API Gateway
+                  </div>
+                  <div class="h-px w-5 bg-primary/50"></div>
+                  <div class="rounded-lg border border-primary/40 bg-primary/10 px-2.5 py-1.5 font-mono text-[10px] font-medium text-primary shadow-sm">
+                    Services
+                  </div>
+                </div>
+              )}
+              {idx % 3 === 1 && (
+                <div class="w-4/5 rounded-lg border border-border bg-card/90 p-2.5 font-mono text-[10px] text-muted-foreground shadow-sm">
+                  <div class="flex items-center gap-1.5 text-primary">
+                    <span>&gt;_</span>
+                    <span>asah-koding init</span>
+                  </div>
+                  <div class="mt-1 h-1.5 w-3/4 rounded bg-muted"></div>
+                </div>
+              )}
+              {idx % 3 === 2 && (
+                <div class="grid w-4/5 grid-cols-3 gap-1.5">
+                  <div class="h-9 rounded border border-border bg-card/90 p-1.5">
+                    <div class="h-1.5 w-full rounded bg-primary/40"></div>
+                  </div>
+                  <div class="h-9 rounded border border-primary/40 bg-primary/10 p-1.5">
+                    <div class="h-1.5 w-full rounded bg-primary"></div>
+                  </div>
+                  <div class="h-9 rounded border border-border bg-card/90 p-1.5">
+                    <div class="h-1.5 w-full rounded bg-muted-foreground/30"></div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <span class="relative truncate text-[11px] font-medium text-muted-foreground">
+              {project.visualLabel}
+            </span>
           </div>
 
           <CardHeader class="space-y-2 pt-5">
             <div class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
               <span>{project.role}</span>
-              <span>{project.year}</span>
+              <span class="font-mono">{project.year}</span>
             </div>
-            <CardTitle class="text-lg text-foreground">{project.title}</CardTitle>
+            <CardTitle class="text-lg text-foreground transition-colors group-hover:text-primary">
+              {project.title}
+            </CardTitle>
             <CardDescription class="leading-relaxed text-muted-foreground">
               {project.summary}
             </CardDescription>
           </CardHeader>
 
           <CardContent class="pt-0">
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-1.5">
               {project.tags.map((tag) => (
                 <Badge variant="outline" size="sm" class="text-muted-foreground">
                   {tag}
@@ -64,8 +125,30 @@ import { featuredProjects } from "@/data/home";
             </div>
           </CardContent>
 
-          <CardFooter class="mt-auto border-t border-border/60 pt-4">
+          <CardFooter class="mt-auto flex items-center justify-between gap-2 border-t border-border/60 pt-4">
             <span class="text-xs text-muted-foreground">{project.statusLabel}</span>
+            <div class="flex items-center gap-2">
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-primary hover:underline"
+                >
+                  Demo ↗
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-muted-foreground hover:text-foreground hover:underline"
+                >
+                  Repo ↗
+                </a>
+              )}
+            </div>
           </CardFooter>
         </Card>
       ))
@@ -83,19 +166,40 @@ import { featuredProjects } from "@/data/home";
       const items = JSON.parse(raw) as FeaturedProject[];
       const grid = document.getElementById("home-projects-grid");
       if (grid && Array.isArray(items)) {
-        const cards = items.map((project) => {
+        const cards = items.map((project, idx) => {
           const card = document.createElement("div");
           card.className =
-            "bg-card/80 text-card-foreground flex flex-col gap-6 rounded-xl border border-border/80 shadow-sm h-full overflow-hidden pt-0 transition-colors hover:border-primary/40";
+            "group bg-card/85 text-card-foreground flex flex-col gap-6 rounded-xl border border-border/80 shadow-sm h-full overflow-hidden pt-0 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-lg hover:shadow-primary/5";
 
           const visual = document.createElement("div");
           visual.className =
-            "flex aspect-[16/10] w-full items-center justify-center border-b border-border/70 bg-muted/60 px-4 text-center";
+            "relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-border/70 bg-muted/50 p-4";
           visual.setAttribute("aria-label", project.visualLabel || "");
+
+          const dotBg = document.createElement("div");
+          dotBg.className = "pointer-events-none absolute inset-0 bg-dot-grid opacity-55";
+          dotBg.setAttribute("aria-hidden", "true");
+
+          const topRow = document.createElement("div");
+          topRow.className = "relative flex items-center justify-between";
+          const dots = document.createElement("div");
+          dots.className = "flex items-center gap-1.5";
+          ["bg-border", "bg-border", "bg-primary/60"].forEach((c) => {
+            const d = document.createElement("span");
+            d.className = `size-2 rounded-full ${c}`;
+            dots.appendChild(d);
+          });
+          const numBadge = document.createElement("span");
+          numBadge.className =
+            "rounded border border-border/80 bg-background/80 px-2 py-0.5 font-mono text-[10px] text-muted-foreground";
+          numBadge.textContent = `0${idx + 1}`;
+          topRow.append(dots, numBadge);
+
           const visualText = document.createElement("span");
-          visualText.className = "text-xs text-muted-foreground";
+          visualText.className = "relative truncate text-[11px] font-medium text-muted-foreground";
           visualText.textContent = project.visualLabel || "";
-          visual.appendChild(visualText);
+
+          visual.append(dotBg, topRow, visualText);
 
           const header = document.createElement("div");
           header.className = "flex flex-col space-y-2 px-6 pt-5";
@@ -104,11 +208,13 @@ import { featuredProjects } from "@/data/home";
           const roleSpan = document.createElement("span");
           roleSpan.textContent = project.role || "";
           const yearSpan = document.createElement("span");
+          yearSpan.className = "font-mono";
           yearSpan.textContent = project.year || "";
           metaRow.append(roleSpan, yearSpan);
 
           const title = document.createElement("h3");
-          title.className = "text-lg font-semibold leading-none tracking-tight text-foreground";
+          title.className =
+            "text-lg font-semibold leading-none tracking-tight text-foreground transition-colors group-hover:text-primary";
           title.textContent = project.title || "";
 
           const desc = document.createElement("p");
@@ -120,7 +226,7 @@ import { featuredProjects } from "@/data/home";
           const content = document.createElement("div");
           content.className = "px-6 pt-0";
           const tagsWrap = document.createElement("div");
-          tagsWrap.className = "flex flex-wrap gap-2";
+          tagsWrap.className = "flex flex-wrap gap-1.5";
           (project.tags || []).forEach((tag) => {
             const badge = document.createElement("span");
             badge.className =
@@ -131,11 +237,34 @@ import { featuredProjects } from "@/data/home";
           content.appendChild(tagsWrap);
 
           const footer = document.createElement("div");
-          footer.className = "mt-auto flex items-center border-t border-border/60 px-6 pt-4 pb-6";
+          footer.className =
+            "mt-auto flex items-center justify-between gap-2 border-t border-border/60 px-6 pt-4 pb-6";
           const status = document.createElement("span");
           status.className = "text-xs text-muted-foreground";
           status.textContent = project.statusLabel || "";
           footer.appendChild(status);
+
+          const linksWrap = document.createElement("div");
+          linksWrap.className = "flex items-center gap-2";
+          if (project.demoUrl && /^https?:\/\//i.test(project.demoUrl)) {
+            const demo = document.createElement("a");
+            demo.href = project.demoUrl;
+            demo.target = "_blank";
+            demo.rel = "noopener noreferrer";
+            demo.className = "text-xs font-medium text-primary hover:underline";
+            demo.textContent = "Demo ↗";
+            linksWrap.appendChild(demo);
+          }
+          if (project.repoUrl && /^https?:\/\//i.test(project.repoUrl)) {
+            const repo = document.createElement("a");
+            repo.href = project.repoUrl;
+            repo.target = "_blank";
+            repo.rel = "noopener noreferrer";
+            repo.className = "text-xs font-medium text-muted-foreground hover:text-foreground hover:underline";
+            repo.textContent = "Repo ↗";
+            linksWrap.appendChild(repo);
+          }
+          footer.appendChild(linksWrap);
 
           card.append(visual, header, content, footer);
           return card;

@@ -1,15 +1,21 @@
 ---
 import { Button } from "@/components/starwind/button";
-import { closingCta } from "@/data/home";
+import { closingCta, siteMeta } from "@/data/home";
 ---
 
 <section
   id="kontak"
   aria-labelledby="contact-heading"
-  class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-24 lg:px-8"
+  class="reveal-section mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-24 lg:px-8"
 >
-  <div class="rounded-2xl border border-border/80 bg-card/70 p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
-    <div class="max-w-2xl space-y-2.5">
+  <div class="relative overflow-hidden rounded-2xl border border-border/80 bg-card/80 p-8 shadow-sm sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+    <div
+      class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-primary/12 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative max-w-2xl space-y-2.5">
+      <p class="text-xs font-medium tracking-wider text-primary uppercase">Kolaborasi & Kontak</p>
       <h2 id="contact-heading" class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
         {closingCta.heading}
       </h2>
@@ -19,7 +25,7 @@ import { closingCta } from "@/data/home";
       <p class="text-xs text-muted-foreground">{closingCta.contactNote}</p>
     </div>
 
-    <div class="mt-6 flex flex-wrap items-center gap-3 shrink-0 lg:mt-0">
+    <div class="relative mt-6 flex flex-wrap items-center gap-3 shrink-0 lg:mt-0">
       <Button href={closingCta.primaryCta.href} variant="primary" size="md">
         {closingCta.primaryCta.label}
       </Button>
@@ -32,6 +38,34 @@ import { closingCta } from "@/data/home";
       >
         {closingCta.secondaryCta.label}
       </Button>
+      <Button
+        type="button"
+        id="copy-email-btn"
+        data-email={siteMeta.email}
+        variant="ghost"
+        size="md"
+        class="text-muted-foreground"
+      >
+        Salin Email
+      </Button>
     </div>
   </div>
 </section>
+
+<script>
+  const copyBtn = document.getElementById("copy-email-btn");
+  copyBtn?.addEventListener("click", async () => {
+    const email = copyBtn.getAttribute("data-email");
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      const original = copyBtn.textContent;
+      copyBtn.textContent = "Email Tersalin ✓";
+      window.setTimeout(() => {
+        copyBtn.textContent = original || "Salin Email";
+      }, 2200);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>

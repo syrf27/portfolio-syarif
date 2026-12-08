@@ -9,6 +9,18 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/starwind/card";
+
+const quickStackTags = [
+  "TypeScript",
+  "Next.js",
+  "Node.js",
+  "Laravel",
+  "Spring Boot",
+  "PostgreSQL",
+  "Docker",
+  "Microservices",
+  "AI Integration",
+];
 ---
 
 <BaseLayout
@@ -16,24 +28,108 @@ import {
   description="Panel pengelolaan konten artikel dan showcase proyek portofolio."
   noIndex={true}
 >
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+  <!-- Password Gate -->
+  <section id="admin-auth-gate" class="mx-auto flex min-h-[70vh] max-w-md items-center px-4 py-12">
+    <Card class="w-full border-border/80 bg-card/90 shadow-xl">
+      <CardHeader class="space-y-2 text-center">
+        <div class="mx-auto flex size-11 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <CardTitle id="auth-title" class="text-xl">Masuk Admin Panel</CardTitle>
+        <CardDescription id="auth-subtitle">
+          Masukkan password untuk mengelola artikel dan showcase proyek.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        <form id="auth-form" class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="auth-password" class="block text-xs font-medium text-foreground">
+              Password Admin
+            </label>
+            <div class="relative">
+              <input
+                id="auth-password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+                placeholder="Minimal 6 karakter"
+                class="w-full rounded-md border border-input bg-background px-3 py-2 pr-16 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+              <button
+                type="button"
+                id="auth-toggle-vis"
+                class="absolute top-1/2 right-2 -translate-y-1/2 rounded px-2 py-1 text-xs text-muted-foreground hover:text-foreground"
+              >
+                Lihat
+              </button>
+            </div>
+          </div>
+
+          <div id="auth-confirm-wrap" hidden class="space-y-1.5">
+            <label for="auth-password-confirm" class="block text-xs font-medium text-foreground">
+              Konfirmasi Password
+            </label>
+            <input
+              id="auth-password-confirm"
+              type="password"
+              minlength="6"
+              autocomplete="new-password"
+              placeholder="Ulangi password"
+              class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+          </div>
+
+          <p id="auth-error" hidden role="alert" class="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-500"></p>
+
+          <Button type="submit" id="auth-submit-btn" variant="primary" size="md" class="w-full">
+            Buka Admin Panel
+          </Button>
+
+          <div id="auth-reset-wrap" class="flex items-center justify-between pt-2 text-xs text-muted-foreground">
+            <span>Lupa password lokal?</span>
+            <button
+              type="button"
+              id="auth-reset-password-btn"
+              class="underline decoration-border underline-offset-4 hover:text-foreground"
+            >
+              Atur Ulang Password
+            </button>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
+  </section>
+
+  <!-- Unlocked Admin Dashboard -->
+  <section id="admin-dashboard" hidden class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
     <!-- Top Header & Global Actions -->
-    <div class="mb-8 flex flex-col gap-5 border-b border-border/80 pb-6 lg:flex-row lg:items-end lg:justify-between">
+    <div class="mb-6 flex flex-col gap-5 border-b border-border/80 pb-6 lg:flex-row lg:items-end lg:justify-between">
       <div class="space-y-2">
-        <Badge variant="outline" size="sm" eyebrow={true} class="text-muted-foreground">
-          Admin Panel • Local-First
-        </Badge>
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge variant="outline" size="sm" eyebrow={true} class="text-muted-foreground">
+            Admin Panel • Terkunci Password
+          </Badge>
+          <span class="inline-flex items-center gap-1.5 text-xs text-emerald-500">
+            <span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            Sesi Aktif
+          </span>
+        </div>
         <h1 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           Kelola Artikel & Showcase
         </h1>
         <p class="max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
-          Tambah, ubah, atau susun ulang daftar proyek dan artikel. Perubahan langsung tersimpan di
-          browser untuk pratinjau di Beranda, lalu dapat diekspor ke JSON atau kode TypeScript
-          untuk dipublikasikan ke <code class="rounded bg-muted px-1.5 py-0.5 text-xs">src/data/home.ts</code>.
+          Sunting proyek dan artikel dengan pratinjau langsung. Simpan ke browser untuk uji di Beranda,
+          lalu ekspor ke JSON atau TypeScript untuk publikasi ke
+          <code class="rounded bg-muted px-1.5 py-0.5 text-xs">src/data/home.ts</code>.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
         <Button href="/" variant="outline" size="sm">
           Lihat Beranda
         </Button>
@@ -55,10 +151,38 @@ import {
             class="sr-only"
           />
         </label>
-        <Button type="button" id="admin-reset-btn" variant="ghost" size="sm" class="text-muted-foreground">
-          Reset Bawaan
+        <Button type="button" id="admin-change-pw-toggle" variant="ghost" size="sm">
+          Ubah Password
+        </Button>
+        <Button type="button" id="admin-lock-btn" variant="outline" size="sm">
+          Kunci Panel
         </Button>
       </div>
+    </div>
+
+    <!-- Inline Change Password Panel -->
+    <div id="change-pw-panel" hidden class="mb-6 rounded-xl border border-border bg-card/80 p-4">
+      <form id="change-pw-form" class="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <div class="flex-1 space-y-1">
+          <label for="new-admin-pw" class="block text-xs font-medium text-foreground">
+            Password Baru (minimal 6 karakter)
+          </label>
+          <input
+            id="new-admin-pw"
+            type="password"
+            minlength="6"
+            required
+            placeholder="Masukkan password baru"
+            class="w-full rounded-md border border-input bg-background px-3 py-1.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <Button type="submit" variant="primary" size="sm">Simpan Password</Button>
+          <Button type="button" id="admin-reset-btn" variant="ghost" size="sm" class="text-muted-foreground">
+            Reset Konten Bawaan
+          </Button>
+        </div>
+      </form>
     </div>
 
     <!-- Live Status Banner -->
@@ -95,127 +219,184 @@ import {
     </div>
 
     <!-- Panel: Showcase Proyek -->
-    <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-      <Card class="h-fit border-border/80 bg-card/85">
-        <CardHeader>
-          <CardTitle id="project-form-heading" class="text-lg">Tambah Proyek Baru</CardTitle>
-          <CardDescription>
-            Isi detail proyek yang ingin ditampilkan pada bagian Showcase di Beranda.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id="project-form" class="space-y-4">
-            <input type="hidden" id="project-edit-index" value="-1" />
+    <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+      <div class="space-y-6">
+        <Card class="border-border/80 bg-card/85">
+          <CardHeader>
+            <CardTitle id="project-form-heading" class="text-lg">Tambah Proyek Baru</CardTitle>
+            <CardDescription>
+              Lengkapi informasi proyek, pilih tag teknologi, dan lihat pratinjau kartu secara langsung.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form id="project-form" class="space-y-4">
+              <input type="hidden" id="project-edit-index" value="-1" />
 
-            <div class="space-y-1.5">
-              <label for="project-title" class="block text-xs font-medium text-foreground">
-                Judul Proyek *
-              </label>
-              <input
-                id="project-title"
-                type="text"
-                required
-                placeholder="Contoh: LMS New Generation — BPS RI"
-                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-
-            <div class="grid gap-4 sm:grid-cols-2">
               <div class="space-y-1.5">
-                <label for="project-role" class="block text-xs font-medium text-foreground">
-                  Peran *
+                <label for="project-title" class="block text-xs font-medium text-foreground">
+                  Judul Proyek *
                 </label>
                 <input
-                  id="project-role"
+                  id="project-title"
                   type="text"
                   required
-                  placeholder="Contoh: Fullstack Developer"
+                  placeholder="Contoh: LMS New Generation — BPS RI"
                   class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="space-y-1.5">
+                  <label for="project-role" class="block text-xs font-medium text-foreground">
+                    Peran *
+                  </label>
+                  <input
+                    id="project-role"
+                    type="text"
+                    required
+                    placeholder="Fullstack Developer"
+                    class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="project-year" class="block text-xs font-medium text-foreground">
+                    Tahun / Periode *
+                  </label>
+                  <input
+                    id="project-year"
+                    type="text"
+                    required
+                    placeholder="2025 – Sekarang"
+                    class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+              </div>
+
               <div class="space-y-1.5">
-                <label for="project-year" class="block text-xs font-medium text-foreground">
-                  Tahun *
-                </label>
-                <input
-                  id="project-year"
-                  type="text"
+                <div class="flex items-center justify-between">
+                  <label for="project-summary" class="block text-xs font-medium text-foreground">
+                    Ringkasan Konteks & Kontribusi *
+                  </label>
+                  <span id="project-summary-count" class="font-mono text-[11px] text-muted-foreground">0 / 260</span>
+                </div>
+                <textarea
+                  id="project-summary"
+                  rows="3"
                   required
-                  placeholder="Contoh: 2025 – Sekarang"
+                  maxlength="260"
+                  placeholder="Jelaskan masalah yang diselesaikan dan kontribusi nyata Anda..."
                   class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                />
+                ></textarea>
               </div>
-            </div>
 
-            <div class="space-y-1.5">
-              <label for="project-summary" class="block text-xs font-medium text-foreground">
-                Ringkasan Konteks & Kontribusi *
-              </label>
-              <textarea
-                id="project-summary"
-                rows="3"
-                required
-                placeholder="Jelaskan masalah yang diselesaikan dan kontribusi nyata Anda..."
-                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              ></textarea>
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="project-tags" class="block text-xs font-medium text-foreground">
-                Teknologi (pisahkan dengan koma)
-              </label>
-              <input
-                id="project-tags"
-                type="text"
-                placeholder="Microservices, TypeScript, Next.js, PostgreSQL"
-                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-
-            <div class="grid gap-4 sm:grid-cols-2">
-              <div class="space-y-1.5">
-                <label for="project-visual" class="block text-xs font-medium text-foreground">
-                  Label Visual (16:10)
+              <!-- Interactive Tag Chips Input -->
+              <div class="space-y-2">
+                <label for="project-tag-input" class="block text-xs font-medium text-foreground">
+                  Teknologi (tekan Enter atau klik saran di bawah)
                 </label>
-                <input
-                  id="project-visual"
-                  type="text"
-                  placeholder="Arsitektur Sistem • BPS RI"
-                  class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                />
+                <div
+                  id="project-tags-chips"
+                  class="flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-2.5 py-1.5 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary"
+                >
+                  <input
+                    id="project-tag-input"
+                    type="text"
+                    placeholder="Ketik tag lalu Enter..."
+                    class="min-w-32 flex-1 bg-transparent py-0.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                  />
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  {
+                    quickStackTags.map((tag) => (
+                      <button
+                        type="button"
+                        data-quick-tag={tag}
+                        class="rounded border border-border/80 bg-muted/60 px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+                      >
+                        + {tag}
+                      </button>
+                    ))
+                  }
+                </div>
               </div>
 
-              <div class="space-y-1.5">
-                <label for="project-status" class="block text-xs font-medium text-foreground">
-                  Status / Catatan Footer
-                </label>
-                <input
-                  id="project-status"
-                  type="text"
-                  placeholder="Studi kasus detail menyusul"
-                  class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-              </div>
-            </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="space-y-1.5">
+                  <label for="project-demo-url" class="block text-xs font-medium text-foreground">
+                    Tautan Demo (Opsional)
+                  </label>
+                  <input
+                    id="project-demo-url"
+                    type="url"
+                    placeholder="https://..."
+                    class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                </div>
 
-            <div class="flex flex-wrap items-center gap-2.5 pt-2">
-              <Button type="submit" id="project-submit-btn" variant="primary" size="md">
-                Simpan Proyek
-              </Button>
-              <Button
-                type="button"
-                id="project-cancel-edit"
-                variant="ghost"
-                size="md"
-                hidden
-              >
-                Batal Edit
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+                <div class="space-y-1.5">
+                  <label for="project-repo-url" class="block text-xs font-medium text-foreground">
+                    Tautan Repositori (Opsional)
+                  </label>
+                  <input
+                    id="project-repo-url"
+                    type="url"
+                    placeholder="https://github.com/..."
+                    class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="space-y-1.5">
+                  <label for="project-visual" class="block text-xs font-medium text-foreground">
+                    Label Visual (16:10)
+                  </label>
+                  <input
+                    id="project-visual"
+                    type="text"
+                    placeholder="Arsitektur Sistem • BPS RI"
+                    class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="project-status" class="block text-xs font-medium text-foreground">
+                    Status Publikasi
+                  </label>
+                  <input
+                    id="project-status"
+                    type="text"
+                    list="project-status-presets"
+                    placeholder="Studi kasus detail menyusul"
+                    class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                  <datalist id="project-status-presets">
+                    <option value="Live / Produksi" />
+                    <option value="Studi kasus detail menyusul" />
+                    <option value="Dalam Pengembangan" />
+                  </datalist>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                <Button type="submit" id="project-submit-btn" variant="primary" size="md">
+                  Simpan Proyek
+                </Button>
+                <Button type="button" id="project-cancel-edit" variant="ghost" size="md" hidden>
+                  Batal Edit
+                </Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+
+        <!-- Live Project Preview -->
+        <div class="space-y-2">
+          <p class="text-xs font-medium tracking-wider text-muted-foreground uppercase">Pratinjau Kartu</p>
+          <div id="project-live-preview" class="rounded-xl border border-border/80 bg-card/80 p-5 space-y-2.5"></div>
+        </div>
+      </div>
 
       <div class="space-y-4">
         <div class="flex items-center justify-between">
@@ -232,102 +413,153 @@ import {
       role="tabpanel"
       aria-labelledby="tab-articles"
       hidden
-      class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]"
+      class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]"
     >
-      <Card class="h-fit border-border/80 bg-card/85">
-        <CardHeader>
-          <CardTitle id="article-form-heading" class="text-lg">Tambah Artikel Baru</CardTitle>
-          <CardDescription>
-            Buat draf atau publikasi catatan teknis untuk bagian Tulisan Terbaru.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id="article-form" class="space-y-4">
-            <input type="hidden" id="article-edit-index" value="-1" />
+      <div class="space-y-6">
+        <Card class="border-border/80 bg-card/85">
+          <CardHeader>
+            <CardTitle id="article-form-heading" class="text-lg">Tambah Artikel Baru</CardTitle>
+            <CardDescription>
+              Tulis ringkasan dan isi catatan teknis lengkap dengan estimasi waktu baca otomatis.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form id="article-form" class="space-y-4">
+              <input type="hidden" id="article-edit-index" value="-1" />
 
-            <div class="space-y-1.5">
-              <label for="article-title" class="block text-xs font-medium text-foreground">
-                Judul Artikel *
-              </label>
-              <input
-                id="article-title"
-                type="text"
-                required
-                placeholder="Contoh: Merancang Arsitektur Microservices untuk Beban Tinggi"
-                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-
-            <div class="grid gap-4 sm:grid-cols-2">
               <div class="space-y-1.5">
-                <label for="article-date" class="block text-xs font-medium text-foreground">
-                  Tanggal (YYYY-MM-DD) *
+                <label for="article-title" class="block text-xs font-medium text-foreground">
+                  Judul Artikel *
                 </label>
                 <input
-                  id="article-date"
+                  id="article-title"
                   type="text"
                   required
-                  placeholder="2026-12-08"
+                  placeholder="Contoh: Merancang Arsitektur Microservices untuk Beban Tinggi"
                   class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
+                <p id="article-slug-preview" class="font-mono text-[11px] text-muted-foreground">slug: -</p>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <label for="article-date" class="block text-xs font-medium text-foreground">
+                      Tanggal Terbit *
+                    </label>
+                    <button
+                      type="button"
+                      id="article-today-btn"
+                      class="text-[11px] text-primary hover:underline"
+                    >
+                      Hari ini
+                    </button>
+                  </div>
+                  <input
+                    id="article-date"
+                    type="date"
+                    required
+                    class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="article-category" class="block text-xs font-medium text-foreground">
+                    Kategori *
+                  </label>
+                  <input
+                    id="article-category"
+                    type="text"
+                    required
+                    list="article-category-presets"
+                    placeholder="Arsitektur Sistem"
+                    class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                  <datalist id="article-category-presets">
+                    <option value="Arsitektur Sistem" />
+                    <option value="Pengembangan Web" />
+                    <option value="Manajemen Risiko TI" />
+                    <option value="Edukasi & Web3" />
+                  </datalist>
+                </div>
               </div>
 
               <div class="space-y-1.5">
-                <label for="article-category" class="block text-xs font-medium text-foreground">
-                  Kategori *
+                <div class="flex items-center justify-between">
+                  <label for="article-summary" class="block text-xs font-medium text-foreground">
+                    Ringkasan Singkat *
+                  </label>
+                  <span id="article-summary-count" class="font-mono text-[11px] text-muted-foreground">0 / 220</span>
+                </div>
+                <textarea
+                  id="article-summary"
+                  rows="2"
+                  required
+                  maxlength="220"
+                  placeholder="Ringkasan 1–2 kalimat mengenai topik yang dibahas..."
+                  class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                ></textarea>
+              </div>
+
+              <!-- Markdown Content with Toolbar -->
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="article-content" class="block text-xs font-medium text-foreground">
+                    Isi Artikel (Markdown — Opsional)
+                  </label>
+                  <span id="article-read-time" class="font-mono text-[11px] text-muted-foreground">~1 menit baca</span>
+                </div>
+                <div class="flex flex-wrap gap-1 rounded-t-md border border-b-0 border-input bg-muted/60 px-2 py-1.5">
+                  <button type="button" data-md-wrap="**" class="rounded px-2 py-0.5 text-xs font-semibold text-foreground hover:bg-background">B</button>
+                  <button type="button" data-md-wrap="*" class="rounded px-2 py-0.5 text-xs italic text-foreground hover:bg-background">I</button>
+                  <button type="button" data-md-wrap="`" class="rounded px-2 py-0.5 font-mono text-xs text-foreground hover:bg-background">Code</button>
+                  <button type="button" data-md-prefix="## " class="rounded px-2 py-0.5 text-xs text-foreground hover:bg-background">H2</button>
+                  <button type="button" data-md-prefix="- " class="rounded px-2 py-0.5 text-xs text-foreground hover:bg-background">List</button>
+                </div>
+                <textarea
+                  id="article-content"
+                  rows="5"
+                  placeholder="Tulis isi artikel atau catatan teknis dalam format Markdown..."
+                  class="w-full rounded-b-md border border-input bg-background px-3 py-2 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                ></textarea>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="article-status" class="block text-xs font-medium text-foreground">
+                  Status Artikel
                 </label>
                 <input
-                  id="article-category"
+                  id="article-status"
                   type="text"
-                  required
-                  placeholder="Arsitektur Sistem"
+                  list="article-status-presets"
+                  placeholder="Terbit"
                   class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
+                <datalist id="article-status-presets">
+                  <option value="Terbit" />
+                  <option value="Draf" />
+                  <option value="Halaman artikel menyusul" />
+                </datalist>
               </div>
-            </div>
 
-            <div class="space-y-1.5">
-              <label for="article-summary" class="block text-xs font-medium text-foreground">
-                Ringkasan Singkat *
-              </label>
-              <textarea
-                id="article-summary"
-                rows="3"
-                required
-                placeholder="Ringkasan 1–2 kalimat mengenai topik yang dibahas..."
-                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              ></textarea>
-            </div>
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                <Button type="submit" id="article-submit-btn" variant="primary" size="md">
+                  Simpan Artikel
+                </Button>
+                <Button type="button" id="article-cancel-edit" variant="ghost" size="md" hidden>
+                  Batal Edit
+                </Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
 
-            <div class="space-y-1.5">
-              <label for="article-status" class="block text-xs font-medium text-foreground">
-                Status Artikel
-              </label>
-              <input
-                id="article-status"
-                type="text"
-                placeholder="Terbit / Draf / Halaman artikel menyusul"
-                class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2.5 pt-2">
-              <Button type="submit" id="article-submit-btn" variant="primary" size="md">
-                Simpan Artikel
-              </Button>
-              <Button
-                type="button"
-                id="article-cancel-edit"
-                variant="ghost"
-                size="md"
-                hidden
-              >
-                Batal Edit
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+        <!-- Live Article Preview -->
+        <div class="space-y-2">
+          <p class="text-xs font-medium tracking-wider text-muted-foreground uppercase">Pratinjau Daftar Artikel</p>
+          <div id="article-live-preview" class="rounded-xl border border-border/80 bg-card/80 p-5 space-y-1.5"></div>
+        </div>
+      </div>
 
       <div class="space-y-4">
         <div class="flex items-center justify-between">
@@ -345,15 +577,148 @@ import {
   import {
     buildExportJson,
     buildTypeScriptSnippet,
+    clearAdminPassword,
+    hasAdminPassword,
+    isAdminSessionUnlocked,
     loadArticles,
     loadProjects,
+    lockAdminSession,
     resetAllAdminData,
     saveArticles,
     saveProjects,
+    setAdminPassword,
+    verifyAdminPassword,
   } from "@/scripts/admin-store";
 
+  // --- Auth Gate ---
+  const authGate = document.getElementById("admin-auth-gate");
+  const dashboard = document.getElementById("admin-dashboard");
+  const authForm = document.getElementById("auth-form") as HTMLFormElement | null;
+  const authTitle = document.getElementById("auth-title");
+  const authSubtitle = document.getElementById("auth-subtitle");
+  const authPassword = document.getElementById("auth-password") as HTMLInputElement | null;
+  const authConfirmWrap = document.getElementById("auth-confirm-wrap");
+  const authConfirm = document.getElementById("auth-password-confirm") as HTMLInputElement | null;
+  const authSubmitBtn = document.getElementById("auth-submit-btn");
+  const authError = document.getElementById("auth-error");
+  const authResetWrap = document.getElementById("auth-reset-wrap");
+  const authToggleVis = document.getElementById("auth-toggle-vis");
+
+  let isSetupMode = !hasAdminPassword();
+
+  const renderAuthMode = () => {
+    isSetupMode = !hasAdminPassword();
+    if (isSetupMode) {
+      if (authTitle) authTitle.textContent = "Atur Password Admin";
+      if (authSubtitle) {
+        authSubtitle.textContent =
+          "Belum ada password tersimpan di browser ini. Buat password baru untuk mengunci Admin Panel.";
+      }
+      if (authConfirmWrap) authConfirmWrap.hidden = false;
+      if (authConfirm) authConfirm.required = true;
+      if (authSubmitBtn) authSubmitBtn.textContent = "Simpan & Buka Panel";
+      if (authResetWrap) authResetWrap.hidden = true;
+    } else {
+      if (authTitle) authTitle.textContent = "Masuk Admin Panel";
+      if (authSubtitle) {
+        authSubtitle.textContent = "Masukkan password untuk mengelola artikel dan showcase proyek.";
+      }
+      if (authConfirmWrap) authConfirmWrap.hidden = true;
+      if (authConfirm) authConfirm.required = false;
+      if (authSubmitBtn) authSubmitBtn.textContent = "Buka Admin Panel";
+      if (authResetWrap) authResetWrap.hidden = false;
+    }
+  };
+
+  const setUnlockedView = (unlocked: boolean) => {
+    if (authGate) authGate.hidden = unlocked;
+    if (dashboard) dashboard.hidden = !unlocked;
+    if (!unlocked) {
+      renderAuthMode();
+      authPassword?.focus();
+    }
+  };
+
+  authToggleVis?.addEventListener("click", () => {
+    if (!authPassword) return;
+    const nextType = authPassword.type === "password" ? "text" : "password";
+    authPassword.type = nextType;
+    if (authConfirm) authConfirm.type = nextType;
+    authToggleVis.textContent = nextType === "password" ? "Lihat" : "Sembunyikan";
+  });
+
+  authForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (authError) authError.hidden = true;
+    const pw = authPassword?.value || "";
+
+    if (isSetupMode) {
+      const confirmPw = authConfirm?.value || "";
+      if (pw.length < 6) {
+        if (authError) {
+          authError.textContent = "Password minimal 6 karakter.";
+          authError.hidden = false;
+        }
+        return;
+      }
+      if (pw !== confirmPw) {
+        if (authError) {
+          authError.textContent = "Konfirmasi password tidak cocok.";
+          authError.hidden = false;
+        }
+        return;
+      }
+      await setAdminPassword(pw);
+      authForm.reset();
+      setUnlockedView(true);
+      showStatus("Password admin berhasil dibuat. Selamat datang!");
+      return;
+    }
+
+    const ok = await verifyAdminPassword(pw);
+    if (!ok) {
+      if (authError) {
+        authError.textContent = "Password salah. Silakan coba lagi.";
+        authError.hidden = false;
+      }
+      authPassword?.select();
+      return;
+    }
+    authForm.reset();
+    setUnlockedView(true);
+  });
+
+  document.getElementById("auth-reset-password-btn")?.addEventListener("click", () => {
+    clearAdminPassword();
+    if (authError) authError.hidden = true;
+    renderAuthMode();
+  });
+
+  document.getElementById("admin-lock-btn")?.addEventListener("click", () => {
+    lockAdminSession();
+    setUnlockedView(false);
+  });
+
+  const changePwPanel = document.getElementById("change-pw-panel");
+  document.getElementById("admin-change-pw-toggle")?.addEventListener("click", () => {
+    if (changePwPanel) changePwPanel.hidden = !changePwPanel.hidden;
+  });
+
+  document.getElementById("change-pw-form")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const input = document.getElementById("new-admin-pw") as HTMLInputElement | null;
+    const pw = input?.value || "";
+    if (pw.length < 6) return;
+    await setAdminPassword(pw);
+    if (input) input.value = "";
+    if (changePwPanel) changePwPanel.hidden = true;
+    showStatus("Password admin berhasil diperbarui.");
+  });
+
+  // --- Dashboard State & Helpers ---
   let projects: FeaturedProject[] = loadProjects();
   let articles: LatestArticle[] = loadArticles();
+  let currentProjectTags: string[] = [];
 
   const statusBanner = document.getElementById("admin-status-banner");
   const countProjects = document.getElementById("count-projects");
@@ -378,13 +743,11 @@ import {
     const isProjects = target === "projects";
     tabProjects?.setAttribute("aria-selected", String(isProjects));
     tabArticles?.setAttribute("aria-selected", String(!isProjects));
-
     if (panelProjects) panelProjects.hidden = !isProjects;
     if (panelArticles) panelArticles.hidden = isProjects;
 
     const activeClasses = ["border-primary", "bg-primary", "text-primary-foreground"];
     const idleClasses = ["border-border", "bg-card", "text-muted-foreground"];
-
     if (isProjects) {
       tabProjects?.classList.add(...activeClasses);
       tabProjects?.classList.remove(...idleClasses);
@@ -401,7 +764,7 @@ import {
   tabProjects?.addEventListener("click", () => switchTab("projects"));
   tabArticles?.addEventListener("click", () => switchTab("articles"));
 
-  // Form elements: Projects
+  // Project Form Refs
   const projectForm = document.getElementById("project-form") as HTMLFormElement | null;
   const projectEditIndex = document.getElementById("project-edit-index") as HTMLInputElement | null;
   const projectFormHeading = document.getElementById("project-form-heading");
@@ -410,35 +773,223 @@ import {
   const projectRole = document.getElementById("project-role") as HTMLInputElement | null;
   const projectYear = document.getElementById("project-year") as HTMLInputElement | null;
   const projectSummary = document.getElementById("project-summary") as HTMLTextAreaElement | null;
-  const projectTags = document.getElementById("project-tags") as HTMLInputElement | null;
+  const projectSummaryCount = document.getElementById("project-summary-count");
+  const projectTagsContainer = document.getElementById("project-tags-chips");
+  const projectTagInput = document.getElementById("project-tag-input") as HTMLInputElement | null;
+  const projectDemoUrl = document.getElementById("project-demo-url") as HTMLInputElement | null;
+  const projectRepoUrl = document.getElementById("project-repo-url") as HTMLInputElement | null;
   const projectVisual = document.getElementById("project-visual") as HTMLInputElement | null;
   const projectStatus = document.getElementById("project-status") as HTMLInputElement | null;
+  const projectLivePreview = document.getElementById("project-live-preview");
   const projectsList = document.getElementById("projects-list");
+
+  const renderTagChips = () => {
+    if (!projectTagsContainer || !projectTagInput) return;
+    projectTagsContainer.querySelectorAll("[data-tag-chip]").forEach((el) => el.remove());
+
+    currentProjectTags.forEach((tag, idx) => {
+      const chip = document.createElement("span");
+      chip.setAttribute("data-tag-chip", "");
+      chip.className =
+        "inline-flex items-center gap-1 rounded border border-border bg-muted px-2 py-0.5 text-xs text-foreground";
+      const label = document.createElement("span");
+      label.textContent = tag;
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.setAttribute("aria-label", `Hapus tag ${tag}`);
+      removeBtn.className = "text-muted-foreground hover:text-foreground";
+      removeBtn.textContent = "×";
+      removeBtn.addEventListener("click", () => {
+        currentProjectTags.splice(idx, 1);
+        renderTagChips();
+        updateProjectPreview();
+      });
+      chip.append(label, removeBtn);
+      projectTagsContainer.insertBefore(chip, projectTagInput);
+    });
+  };
+
+  const addProjectTag = (raw: string) => {
+    const clean = raw.replace(/,/g, "").trim();
+    if (!clean || currentProjectTags.includes(clean)) return;
+    currentProjectTags.push(clean);
+    renderTagChips();
+    updateProjectPreview();
+  };
+
+  projectTagInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === ",") {
+      event.preventDefault();
+      addProjectTag(projectTagInput.value);
+      projectTagInput.value = "";
+    } else if (event.key === "Backspace" && !projectTagInput.value && currentProjectTags.length > 0) {
+      currentProjectTags.pop();
+      renderTagChips();
+      updateProjectPreview();
+    }
+  });
+
+  document.querySelectorAll("[data-quick-tag]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tag = btn.getAttribute("data-quick-tag");
+      if (tag) addProjectTag(tag);
+    });
+  });
+
+  const updateProjectPreview = () => {
+    if (projectSummaryCount && projectSummary) {
+      projectSummaryCount.textContent = `${projectSummary.value.length} / 260`;
+    }
+    if (!projectLivePreview) return;
+    projectLivePreview.replaceChildren();
+
+    const meta = document.createElement("div");
+    meta.className = "flex items-center justify-between text-xs text-muted-foreground";
+    const r = document.createElement("span");
+    r.textContent = projectRole?.value.trim() || "Peran Anda";
+    const y = document.createElement("span");
+    y.className = "font-mono";
+    y.textContent = projectYear?.value.trim() || "2026";
+    meta.append(r, y);
+
+    const t = document.createElement("h3");
+    t.className = "text-base font-semibold text-foreground";
+    t.textContent = projectTitle?.value.trim() || "Judul Proyek Pratinjau";
+
+    const s = document.createElement("p");
+    s.className = "text-xs leading-relaxed text-muted-foreground";
+    s.textContent = projectSummary?.value.trim() || "Ringkasan proyek akan tampil di sini.";
+
+    const tagsRow = document.createElement("div");
+    tagsRow.className = "flex flex-wrap gap-1.5 pt-1";
+    currentProjectTags.forEach((tag) => {
+      const b = document.createElement("span");
+      b.className = "rounded border border-border px-2 py-0.5 text-[11px] text-muted-foreground";
+      b.textContent = tag;
+      tagsRow.appendChild(b);
+    });
+
+    projectLivePreview.append(meta, t, s, tagsRow);
+  };
+
+  [projectTitle, projectRole, projectYear, projectSummary, projectVisual, projectStatus].forEach((el) =>
+    el?.addEventListener("input", updateProjectPreview),
+  );
 
   const resetProjectForm = () => {
     projectForm?.reset();
+    currentProjectTags = [];
+    renderTagChips();
     if (projectEditIndex) projectEditIndex.value = "-1";
     if (projectFormHeading) projectFormHeading.textContent = "Tambah Proyek Baru";
     if (projectCancelEdit) projectCancelEdit.hidden = true;
+    updateProjectPreview();
   };
 
-  // Form elements: Articles
+  // Article Form Refs
   const articleForm = document.getElementById("article-form") as HTMLFormElement | null;
   const articleEditIndex = document.getElementById("article-edit-index") as HTMLInputElement | null;
   const articleFormHeading = document.getElementById("article-form-heading");
   const articleCancelEdit = document.getElementById("article-cancel-edit") as HTMLButtonElement | null;
   const articleTitle = document.getElementById("article-title") as HTMLInputElement | null;
+  const articleSlugPreview = document.getElementById("article-slug-preview");
   const articleDate = document.getElementById("article-date") as HTMLInputElement | null;
   const articleCategory = document.getElementById("article-category") as HTMLInputElement | null;
   const articleSummary = document.getElementById("article-summary") as HTMLTextAreaElement | null;
+  const articleSummaryCount = document.getElementById("article-summary-count");
+  const articleContent = document.getElementById("article-content") as HTMLTextAreaElement | null;
+  const articleReadTime = document.getElementById("article-read-time");
   const articleStatus = document.getElementById("article-status") as HTMLInputElement | null;
+  const articleLivePreview = document.getElementById("article-live-preview");
   const articlesList = document.getElementById("articles-list");
+
+  const computeReadTime = (text: string) => {
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.ceil(words / 180));
+    return `${mins} menit baca`;
+  };
+
+  const updateArticlePreview = () => {
+    if (articleSlugPreview) {
+      const slug = (articleTitle?.value || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-");
+      articleSlugPreview.textContent = `slug: ${slug || "-"}`;
+    }
+    if (articleSummaryCount && articleSummary) {
+      articleSummaryCount.textContent = `${articleSummary.value.length} / 220`;
+    }
+    if (articleReadTime && articleContent) {
+      articleReadTime.textContent = `~${computeReadTime(articleContent.value)}`;
+    }
+    if (!articleLivePreview) return;
+    articleLivePreview.replaceChildren();
+
+    const meta = document.createElement("div");
+    meta.className = "flex flex-wrap items-center gap-2 text-xs text-muted-foreground";
+    const d = document.createElement("span");
+    d.className = "font-mono";
+    d.textContent = articleDate?.value || "YYYY-MM-DD";
+    const c = document.createElement("span");
+    c.className = "rounded bg-secondary px-2 py-0.5";
+    c.textContent = articleCategory?.value.trim() || "Kategori";
+    meta.append(d, c);
+
+    const t = document.createElement("h3");
+    t.className = "text-base font-medium text-foreground";
+    t.textContent = articleTitle?.value.trim() || "Judul Artikel Pratinjau";
+
+    const s = document.createElement("p");
+    s.className = "text-xs leading-relaxed text-muted-foreground";
+    s.textContent = articleSummary?.value.trim() || "Ringkasan artikel akan tampil di sini.";
+
+    articleLivePreview.append(meta, t, s);
+  };
+
+  [articleTitle, articleDate, articleCategory, articleSummary, articleContent, articleStatus].forEach((el) =>
+    el?.addEventListener("input", updateArticlePreview),
+  );
+
+  document.getElementById("article-today-btn")?.addEventListener("click", () => {
+    if (articleDate) {
+      articleDate.value = new Date().toISOString().slice(0, 10);
+      updateArticlePreview();
+    }
+  });
+
+  // Simple Markdown toolbar helpers
+  document.querySelectorAll("[data-md-wrap]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!articleContent) return;
+      const wrap = btn.getAttribute("data-md-wrap") || "**";
+      const start = articleContent.selectionStart;
+      const end = articleContent.selectionEnd;
+      const selected = articleContent.value.slice(start, end) || "teks";
+      articleContent.setRangeText(`${wrap}${selected}${wrap}`, start, end, "select");
+      articleContent.focus();
+      updateArticlePreview();
+    });
+  });
+
+  document.querySelectorAll("[data-md-prefix]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!articleContent) return;
+      const prefix = btn.getAttribute("data-md-prefix") || "- ";
+      const start = articleContent.selectionStart;
+      articleContent.setRangeText(`\n${prefix}`, start, start, "end");
+      articleContent.focus();
+      updateArticlePreview();
+    });
+  });
 
   const resetArticleForm = () => {
     articleForm?.reset();
     if (articleEditIndex) articleEditIndex.value = "-1";
     if (articleFormHeading) articleFormHeading.textContent = "Tambah Artikel Baru";
     if (articleCancelEdit) articleCancelEdit.hidden = true;
+    updateArticlePreview();
   };
 
   const makeActionButton = (label: string, onClick: () => void, danger = false) => {
@@ -459,7 +1010,8 @@ import {
 
     if (projects.length === 0) {
       const empty = document.createElement("p");
-      empty.className = "rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground";
+      empty.className =
+        "rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground";
       empty.textContent = "Belum ada proyek. Tambahkan proyek baru melalui form di samping.";
       projectsList.appendChild(empty);
       return;
@@ -467,13 +1019,14 @@ import {
 
     projects.forEach((proj, idx) => {
       const card = document.createElement("div");
-      card.className = "rounded-xl border border-border/80 bg-card/80 p-4 space-y-2.5";
+      card.className = "space-y-2.5 rounded-xl border border-border/80 bg-card/80 p-4";
 
       const meta = document.createElement("div");
       meta.className = "flex items-center justify-between gap-2 text-xs text-muted-foreground";
       const roleSpan = document.createElement("span");
       roleSpan.textContent = proj.role;
       const yearSpan = document.createElement("span");
+      yearSpan.className = "font-mono";
       yearSpan.textContent = proj.year;
       meta.append(roleSpan, yearSpan);
 
@@ -504,11 +1057,15 @@ import {
           if (projectRole) projectRole.value = proj.role;
           if (projectYear) projectYear.value = proj.year;
           if (projectSummary) projectSummary.value = proj.summary;
-          if (projectTags) projectTags.value = proj.tags.join(", ");
+          currentProjectTags = [...(proj.tags || [])];
+          renderTagChips();
+          if (projectDemoUrl) projectDemoUrl.value = proj.demoUrl || "";
+          if (projectRepoUrl) projectRepoUrl.value = proj.repoUrl || "";
           if (projectVisual) projectVisual.value = proj.visualLabel;
           if (projectStatus) projectStatus.value = proj.statusLabel;
           if (projectFormHeading) projectFormHeading.textContent = `Edit Proyek: ${proj.title}`;
           if (projectCancelEdit) projectCancelEdit.hidden = false;
+          updateProjectPreview();
           projectTitle?.focus();
         }),
       );
@@ -550,7 +1107,8 @@ import {
 
     if (articles.length === 0) {
       const empty = document.createElement("p");
-      empty.className = "rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground";
+      empty.className =
+        "rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground";
       empty.textContent = "Belum ada artikel. Tambahkan artikel baru melalui form di samping.";
       articlesList.appendChild(empty);
       return;
@@ -558,7 +1116,7 @@ import {
 
     articles.forEach((art, idx) => {
       const card = document.createElement("div");
-      card.className = "rounded-xl border border-border/80 bg-card/80 p-4 space-y-2.5";
+      card.className = "space-y-2.5 rounded-xl border border-border/80 bg-card/80 p-4";
 
       const meta = document.createElement("div");
       meta.className = "flex flex-wrap items-center gap-2 text-xs text-muted-foreground";
@@ -588,12 +1146,18 @@ import {
         makeActionButton("Edit", () => {
           if (articleEditIndex) articleEditIndex.value = String(idx);
           if (articleTitle) articleTitle.value = art.title;
-          if (articleDate) articleDate.value = art.date;
+          if (articleDate) {
+            articleDate.value = /^\d{4}-\d{2}-\d{2}$/.test(art.date)
+              ? art.date
+              : new Date().toISOString().slice(0, 10);
+          }
           if (articleCategory) articleCategory.value = art.category;
           if (articleSummary) articleSummary.value = art.summary;
+          if (articleContent) articleContent.value = art.content || "";
           if (articleStatus) articleStatus.value = art.statusLabel;
           if (articleFormHeading) articleFormHeading.textContent = `Edit Artikel: ${art.title}`;
           if (articleCancelEdit) articleCancelEdit.hidden = false;
+          updateArticlePreview();
           articleTitle?.focus();
         }),
       );
@@ -628,20 +1192,23 @@ import {
     });
   };
 
-  // Submit handlers
   projectForm?.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (projectTagInput?.value.trim()) {
+      addProjectTag(projectTagInput.value);
+      projectTagInput.value = "";
+    }
+
     const item: FeaturedProject = {
       title: projectTitle?.value.trim() || "Proyek Tanpa Judul",
       role: projectRole?.value.trim() || "Developer",
       year: projectYear?.value.trim() || "2026",
       summary: projectSummary?.value.trim() || "",
-      tags: (projectTags?.value || "")
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean),
+      tags: [...currentProjectTags],
       visualLabel: projectVisual?.value.trim() || "Pratinjau Proyek (16:10)",
       statusLabel: projectStatus?.value.trim() || "Studi kasus detail menyusul",
+      ...(projectDemoUrl?.value.trim() ? { demoUrl: projectDemoUrl.value.trim() } : {}),
+      ...(projectRepoUrl?.value.trim() ? { repoUrl: projectRepoUrl.value.trim() } : {}),
     };
 
     const idx = Number(projectEditIndex?.value ?? -1);
@@ -659,12 +1226,14 @@ import {
 
   articleForm?.addEventListener("submit", (event) => {
     event.preventDefault();
+    const contentText = articleContent?.value.trim() || "";
     const item: LatestArticle = {
       title: articleTitle?.value.trim() || "Artikel Tanpa Judul",
-      date: articleDate?.value.trim() || new Date().toISOString().slice(0, 10),
+      date: articleDate?.value || new Date().toISOString().slice(0, 10),
       category: articleCategory?.value.trim() || "Umum",
       summary: articleSummary?.value.trim() || "",
-      statusLabel: articleStatus?.value.trim() || "Draf",
+      statusLabel: articleStatus?.value.trim() || "Terbit",
+      ...(contentText ? { content: contentText, readTime: computeReadTime(contentText) } : {}),
     };
 
     const idx = Number(articleEditIndex?.value ?? -1);
@@ -739,9 +1308,13 @@ import {
     resetArticleForm();
     renderProjectsList();
     renderArticlesList();
-    showStatus("Data dikembalikan ke bawaan awal.");
+    showStatus("Konten dikembalikan ke data bawaan.");
   });
 
+  // Init
+  setUnlockedView(isAdminSessionUnlocked());
+  updateProjectPreview();
+  updateArticlePreview();
   renderProjectsList();
   renderArticlesList();
 </script>

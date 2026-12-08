@@ -6,7 +6,7 @@ import { latestArticles } from "@/data/home";
 <section
   id="artikel"
   aria-labelledby="articles-heading"
-  class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-20 lg:px-8"
+  class="reveal-section mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-20 lg:px-8"
 >
   <div class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
     <div class="max-w-2xl space-y-2">
@@ -15,33 +15,41 @@ import { latestArticles } from "@/data/home";
         Tulisan Terbaru
       </h2>
       <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-        Catatan teknis seputar pengembangan web, antarmuka, dan eksplorasi 3D.
+        Catatan teknis seputar pengembangan web, arsitektur sistem, manajemen risiko TI, dan edukasi pemrograman.
       </p>
     </div>
 
     <p class="text-xs text-muted-foreground">
-      Daftar artikel lengkap akan terhubung ke halaman Artikel.
+      Kelola tulisan di <a href="/admin" class="underline decoration-border underline-offset-4 hover:text-foreground">Admin Panel</a>
     </p>
   </div>
 
-  <div id="home-articles-list" class="divide-y divide-border/80 rounded-xl border border-border/80 bg-card/50">
+  <div id="home-articles-list" class="divide-y divide-border/80 rounded-2xl border border-border/80 bg-card/70 shadow-sm">
     {
       latestArticles.map((article) => (
-        <article class="flex flex-col gap-3 p-5 transition-colors hover:bg-muted/30 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:p-6">
+        <article class="group flex flex-col gap-3 p-5 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="font-mono text-xs text-muted-foreground">{article.date}</span>
-              <Badge variant="ghost" size="sm" class="text-muted-foreground">
+              <Badge variant="secondary" size="sm" class="text-muted-foreground">
                 {article.category}
               </Badge>
+              {article.readTime && (
+                <span class="text-xs text-muted-foreground">· {article.readTime}</span>
+              )}
             </div>
-            <h3 class="text-base font-medium text-foreground sm:text-lg">{article.title}</h3>
+            <h3 class="text-base font-medium text-foreground transition-colors group-hover:text-primary sm:text-lg">
+              {article.title}
+            </h3>
             <p class="max-w-[65ch] text-sm leading-relaxed text-muted-foreground">
               {article.summary}
             </p>
           </div>
 
-          <span class="shrink-0 text-xs text-muted-foreground">{article.statusLabel}</span>
+          <div class="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+            <span>{article.statusLabel}</span>
+            <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+          </div>
         </article>
       ))
     }
@@ -61,7 +69,7 @@ import { latestArticles } from "@/data/home";
         const rows = items.map((article) => {
           const row = document.createElement("article");
           row.className =
-            "flex flex-col gap-3 p-5 transition-colors hover:bg-muted/30 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:p-6";
+            "group flex flex-col gap-3 p-5 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6";
 
           const left = document.createElement("div");
           left.className = "space-y-1.5";
@@ -75,13 +83,21 @@ import { latestArticles } from "@/data/home";
 
           const catBadge = document.createElement("span");
           catBadge.className =
-            "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium text-muted-foreground";
+            "inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground";
           catBadge.textContent = article.category || "";
 
           meta.append(dateSpan, catBadge);
 
+          if (article.readTime) {
+            const rt = document.createElement("span");
+            rt.className = "text-xs text-muted-foreground";
+            rt.textContent = `· ${article.readTime}`;
+            meta.appendChild(rt);
+          }
+
           const title = document.createElement("h3");
-          title.className = "text-base font-medium text-foreground sm:text-lg";
+          title.className =
+            "text-base font-medium text-foreground transition-colors group-hover:text-primary sm:text-lg";
           title.textContent = article.title || "";
 
           const summary = document.createElement("p");
@@ -90,11 +106,17 @@ import { latestArticles } from "@/data/home";
 
           left.append(meta, title, summary);
 
+          const right = document.createElement("div");
+          right.className = "flex shrink-0 items-center gap-2 text-xs text-muted-foreground";
           const status = document.createElement("span");
-          status.className = "shrink-0 text-xs text-muted-foreground";
           status.textContent = article.statusLabel || "";
+          const arrow = document.createElement("span");
+          arrow.className = "transition-transform duration-200 group-hover:translate-x-1";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "→";
+          right.append(status, arrow);
 
-          row.append(left, status);
+          row.append(left, right);
           return row;
         });
         list.replaceChildren(...rows);

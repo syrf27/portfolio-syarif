@@ -84,8 +84,12 @@ Dalam beberapa detik pertama tanpa harus melakukan scroll atau berinteraksi deng
 ## 3. Arah Visual, Tipografi, Warna, Komposisi, dan Perilaku Responsif
 
 ### Arah Visual
-- **Karakter:** Editorial-modern, tenang, rapi, dan percaya diri (*quiet confidence*).
-- **Prinsip:** Ruang kosong (*whitespace*) yang lega agar tipografi, karya, dan elemen 3D terasa bernapas. Hindari dekorasi berlebihan yang membuat situs tampak seperti template generik atau demo efek semata.
+- **Karakter:** Editorial-modern, berkarakter, interaktif, rapi, dan percaya diri (*quiet confidence*).
+- **Kedalaman Visual & Gerak Terukur:**
+  - Latar Hero menggunakan *radial spotlight* lembut dan pola *dot-grid* halus yang beradaptasi dengan tema Terang & Gelap.
+  - Kartu keahlian bernomor (`01–03`) dengan ikon tematik dan aksen garis atas saat *hover*.
+  - Kartu proyek dilengkapi ilustrasi pratinjau UI/arsitektur mini (rasio `16:10`), efek angkat halus, serta tautan Demo/Repo opsional.
+  - Bagian artikel menampilkan estimasi waktu baca dan animasi mikro panah saat *hover*, serta *scroll reveal* ringan yang menghormati `prefers-reduced-motion`.
 
 ### Warna *(Diimplementasikan — Dual Theme Toggle)*
 Dua palet tema aktif dan dapat dialihkan langsung melalui tombol tema di header (`localStorage` + `prefers-color-scheme`):

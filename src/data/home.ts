@@ -16,9 +16,11 @@ export interface SiteMeta {
 export interface HeroData {
   eyebrow: string;
   headline: string;
+  roleAccent: string;
   subheadline: string;
   primaryCta: NavItem;
   secondaryCta: NavItem;
+  highlights: string[];
   sceneCaption: string;
 }
 
@@ -36,6 +38,8 @@ export interface FeaturedProject {
   tags: string[];
   visualLabel: string;
   statusLabel: string;
+  demoUrl?: string;
+  repoUrl?: string;
 }
 
 export interface LatestArticle {
@@ -44,6 +48,8 @@ export interface LatestArticle {
   category: string;
   summary: string;
   statusLabel: string;
+  content?: string;
+  readTime?: string;
 }
 
 export interface ClosingCtaData {
@@ -74,6 +80,7 @@ export const siteMeta: SiteMeta = {
 export const heroData: HeroData = {
   eyebrow: "CPNS Pusdiklat BPS RI • Jakarta, Indonesia",
   headline: "Muhammad Nur Alfian Syarif",
+  roleAccent: "Fullstack Developer & Arsitek Sistem",
   subheadline:
     "Lulusan D4 Komputasi Statistik Politeknik Statistika STIS yang berfokus pada pengembangan aplikasi berskala besar, arsitektur microservices, manajemen risiko TI, eksplorasi Web3, serta edukasi pemrograman melalui Asah Class dan Asah Koding.",
   primaryCta: {
@@ -84,6 +91,11 @@ export const heroData: HeroData = {
     label: "Hubungi",
     href: "#kontak",
   },
+  highlights: [
+    "D4 Komputasi Statistik — STIS",
+    "Arsitektur Microservices (LMS NG)",
+    "Founder Asah Koding & Asah Class",
+  ],
   sceneCaption:
     "Simulasi 3D interaktif — arahkan kursor untuk melihat sudut pandang atau klik karakter untuk interaksi.",
 };

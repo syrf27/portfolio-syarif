@@ -23,35 +23,33 @@ Berdasarkan `DECISIONS.md` dan `astro.config.mjs`:
 
 ## 2. Struktur & Fitur Utama (`/admin`)
 
-### A. Tata Letak & Navigasi
+### A. Autentikasi & Keamanan Akses (Password Gate)
+- **Gerbang Password (`#admin-auth-gate`):**
+  - Saat pertama kali dibuka di browser (belum ada *hash* tersimpan), pengguna diminta membuat password admin baru (minimal 6 karakter + konfirmasi).
+  - Password di-*hash* menggunakan **Web Crypto API (`SHA-256` + *random salt*)** dan disimpan di `localStorage` tanpa pernah menaruh kredensial/rahasia di kode sumber atau commit.
+  - Status sesi aktif disimpan di `sessionStorage`, dilengkapi tombol **Kunci Panel (Logout)**, **Ubah Password**, serta fitur tampil/sembunyikan password.
+  - *Catatan migrasi:* Bila kelak situs beralih ke SSR/backend, gerbang ini dapat diganti ke endpoint server (`/api/admin/login`) dengan *HttpOnly session cookie*.
+
+### B. Tata Letak & Navigasi Dashboard
 - Menggunakan `BaseLayout` yang sama dengan Beranda sehingga mendukung **2 tema (Terang & Gelap)** secara konsisten.
 - Ditandai dengan `<meta name="robots" content="noindex, nofollow" />` agar tidak terindeks mesin pencari.
 - Header ringkas di dalam halaman admin berisi:
-  - Judul & ringkasan alur kerja (*local-first* + ekspor).
-  - Tombol aksi cepat: **Pratinjau Beranda (`/`)**, **Unduh JSON**, **Salin Data TS**, **Impor JSON**, dan **Reset ke Data Bawaan**.
-- Tab pemilih konten:
-  - **Showcase Proyek** (`projects`)
-  - **Artikel** (`articles`)
+  - Indikator sesi aktif, tombol **Kunci Panel**, dan panel **Ubah Password**.
+  - Tombol aksi cepat: **Lihat Beranda (`/`)**, **Unduh JSON**, **Salin Data TS**, **Impor JSON**, dan **Reset Konten Bawaan**.
+- Tab pemilih konten: **Showcase Proyek** dan **Artikel**.
 
-### B. Pengelolaan Showcase Proyek
-- **Daftar Proyek:** Menampilkan seluruh item proyek dengan judul, peran, tahun, ringkasan, dan tag teknologi, disertai tombol **Edit** dan **Hapus**.
+### C. Pengelolaan Showcase Proyek (Form Lanjutan & Pratinjau)
 - **Form Tambah / Edit Proyek:**
-  - `title` (Judul Proyek — wajib)
-  - `role` (Peran — wajib)
-  - `year` (Tahun / Rentang waktu — wajib)
-  - `summary` (Ringkasan konteks & kontribusi — wajib)
-  - `tags` (Daftar teknologi dipisahkan koma)
-  - `visualLabel` (Label visual rasio 16:10)
-  - `statusLabel` (Status publikasi/tautan, misal `Studi kasus detail menyusul` atau URL demo)
+  - `title`, `role`, `year`, `summary` (dengan penghitung karakter `0 / 260`).
+  - **Input Tag Interaktif:** Tambah tag dengan `Enter` / koma, hapus per chip, atau klik saran cepat stack teknologi.
+  - Opsional `demoUrl`, `repoUrl`, `visualLabel`, dan `statusLabel` (dengan preset datalist).
+- **Pratinjau Kartu Langsung:** Menampilkan tampilan kartu secara *real-time* saat mengetik.
 
-### C. Pengelolaan Artikel
-- **Daftar Artikel:** Menampilkan seluruh item artikel dengan tanggal, kategori, judul, dan ringkasan, disertai tombol **Edit** dan **Hapus**.
+### D. Pengelolaan Artikel (Form Lanjutan & Pratinjau)
 - **Form Tambah / Edit Artikel:**
-  - `title` (Judul Artikel — wajib)
-  - `date` (Tanggal terbit `YYYY-MM-DD` atau status)
-  - `category` (Kategori/topik — wajib)
-  - `summary` (Ringkasan 1–2 kalimat — wajib)
-  - `statusLabel` (Status artikel, misal `Draf` / `Terbit` / `Halaman artikel menyusul`)
+  - `title` (disertai pratinjau `slug` otomatis), pemilih tanggal native (`<input type="date">`) + tombol **Hari ini**, `category` (preset datalist), `summary` (dengan penghitung karakter `0 / 220`).
+  - **Editor Konten Markdown** dengan toolbar format (`Bold`, `Italic`, `Code`, `H2`, `List`) dan perhitungan estimasi waktu baca (`~X menit baca`).
+- **Pratinjau Daftar Artikel Langsung:** Menampilkan baris artikel secara *real-time*.
 
 ### D. Sinkronisasi Pratinjau ke Beranda (`/`)
 - Beranda tetap merender HTML statis dari `src/data/home.ts` untuk SEO dan kecepatan muat awal (**0 CLS**).
